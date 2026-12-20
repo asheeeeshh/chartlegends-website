@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChartLegends</title>
+<meta name="claude:search" content="The ChartLegends website: a cinematic dark one-page shop for the ChartLegends trading books, with The Legends' Playbook ebook, Kindle edition, audiobook, free chart-pattern guide, reader bonuses, Book 2 and the free 7-day chart challenge. Navy-black and gold with an animated candlestick chart that draws itself as you scroll, scroll-revealed sections and a moving pattern ticker.">
+<meta name="description" content="Learn the market the way the legends did. The Legends' Playbook teaches swing trading and long-term investing for beginners: 30 illustrated chart patterns and the published methods of Livermore, Darvas, O'Neil, Weinstein, Minervini, Kullamägi, Buffett and more.">
+<link rel="canonical" href="https://thechartlegends.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChartLegends">
+<meta property="og:title" content="ChartLegends: learn the market the way the legends did">
+<meta property="og:description" content="The Legends' Playbook, a free 10-pattern guide and a free 7-day chart challenge for beginners.">
+<meta property="og:url" content="https://thechartlegends.com/">
+<meta property="og:image" content="https://thechartlegends.com/img/guide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Book","name":"The Legends' Playbook","alternateName":"Swing Trading & Long-Term Investing for Beginners","author":{"@type":"Organization","name":"ChartLegends Team"},"publisher":{"@type":"Organization","name":"ChartLegends","url":"https://thechartlegends.com/"},"bookFormat":"https://schema.org/EBook","numberOfPages":223,"inLanguage":"en","offers":[{"@type":"Offer","price":"29.00","priceCurrency":"USD","url":"https://chartlegends.gumroad.com/l/playbook","availability":"https://schema.org/InStock"},{"@type":"Offer","price":"9.99","priceCurrency":"USD","url":"https://www.amazon.com/dp/B0HSMJSR8Z","availability":"https://schema.org/InStock"}]}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:dark;--bg:#05080f;--navy:#0B1F3A;--panel:#0c1628;--gold:#D4A72C;--gold2:#f0c75a;--green:#1FA971;--red:#E0473E;--paper:#F7F5F0;--mute:#9aa8bd;--line:#1c2b45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.04;margin:0 0 .4em}
+h1{font-size:clamp(44px,8vw,108px);letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.01em}
+h3{font-size:22px;line-height:1.2}
+h1 em,h2 em{font-style:italic;font-weight:600;color:var(--gold)}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(72px,10vw,140px);position:relative}
+.lede{font-size:clamp(18px,1.7vw,22px);color:#c6d1e0;max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a0f1a;box-shadow:0 8px 30px rgba(212,167,44,.28)}
+.gold:hover{box-shadow:0 12px 40px rgba(212,167,44,.45)}
+.ghost{border-color:#33476a;color:var(--paper);background:rgba(255,255,255,.03)}
+.ghost:hover{border-color:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:14px;color:var(--mute)}
+
+/* reveal on scroll (only when JS runs) */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(5,8,15,.82);backdrop-filter:blur(12px);border-color:var(--line)}
+nav{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lora,Georgia,serif;font-weight:700;font-size:21px}
+.brand img{width:34px;height:34px;border-radius:50%}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:#b8c4d6}
+.links a:hover{color:var(--paper)}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:420px){.brand{font-size:18px}nav .btn{padding:8px 14px;font-size:14px}}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--gold);z-index:30}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:radial-gradient(90% 70% at 70% 45%,#123058 0%,#08142a 45%,var(--bg) 85%)}
+#chart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-block:120px 80px;width:100%}
+.offer{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid rgba(212,167,44,.5);background:rgba(212,167,44,.08);border-radius:12px;font-size:15px;color:#f1e2b5}
+.offer b{color:var(--gold2)}
+.cover-wrap{perspective:1200px;justify-self:center;width:min(380px,85%)}
+.cover{border-radius:6px;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07),0 0 120px rgba(212,167,44,.18);transform:rotateY(-14deg) rotateX(4deg);transition:transform .2s ease-out;will-change:transform}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scrollhint i{width:1px;height:36px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){#chart{opacity:.35}.hero .wrap>div:first-child{text-shadow:0 2px 18px #05080f}.hero .wrap{grid-template-columns:1fr;padding-block:110px 90px}.cover-wrap{width:min(260px,62%)}}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:#070c17;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;gap:44px;padding:18px 0;animation:tick 50s linear infinite;font-weight:600;color:#c6d1e0}
+.ticker span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:12px;background:var(--green);vertical-align:middle}
+.ticker span.w::before{background:var(--red)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* scroll story */
+.story{height:420vh;position:relative;background:var(--bg)}
+.story .stick{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr;padding-top:90px;overflow:hidden}
+.stick>.wrap{width:100%}
+.story h2{font-size:clamp(28px,4vw,52px)}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center;padding-bottom:40px}
+#story{width:100%;height:min(62svh,560px);display:block}
+.steps{position:relative;min-height:240px}
+.step{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.step.on{opacity:1;transform:none}
+.step b{display:block;font-family:Lora,Georgia,serif;font-size:clamp(26px,3vw,40px);line-height:1.1;margin-bottom:12px}
+.step span{display:inline-block;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:10px}
+.step p{color:#c6d1e0;font-size:18px}
+.dots{display:flex;gap:8px;margin-top:8px}
+.dots i{width:28px;height:4px;border-radius:2px;background:#22324f;transition:background .3s}
+.dots i.on{background:var(--gold)}
+@media(max-width:860px){.stage{grid-template-columns:1fr;gap:16px}#story{height:44svh}.steps{min-height:200px}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:48px}
+.facts div{background:var(--panel);padding:26px 20px;font-size:15px;color:var(--mute);line-height:1.3}
+.facts b{display:block;font-family:Lora,Georgia,serif;font-size:clamp(36px,4vw,56px);color:var(--paper);line-height:1;margin-bottom:8px}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child{grid-column:1/-1}}
+
+/* shop */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:linear-gradient(180deg,#0e1a2f,#0a1222);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:border-color .3s,transform .3s}
+.card:hover{border-color:#3a5480;transform:translateY(-4px)}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(212,167,44,.12),transparent 60%)}
+.card.big{grid-column:span 2;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:30px;align-items:center;background:radial-gradient(120% 120% at 0% 0%,#163764,#0a1222 60%)}
+@media(max-width:620px){.card.big{grid-column:auto;grid-template-columns:1fr}}
+.card .art{border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--navy)}
+.card .art img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .art img{transform:scale(1.05)}
+.price{font-family:Lora,Georgia,serif;font-size:34px;font-weight:700;line-height:1}
+.pill{display:inline-block;width:max-content;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(212,167,44,.14);color:var(--gold2);border:1px solid rgba(212,167,44,.3)}
+.pill.g{background:rgba(31,169,113,.14);color:#5fd6a2;border-color:rgba(31,169,113,.35)}
+.pill.s{background:rgba(120,160,230,.12);color:#a9c3f0;border-color:rgba(120,160,230,.3)}
+.card ul{margin:0;padding-left:20px;font-size:15.5px;color:#c6d1e0}
+.card p{font-size:15.5px;margin:0;color:#b3bfd0}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card.big img.bk{border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+
+/* split feature */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.split img{border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid var(--line)}
+.ticks{list-style:none;padding:0;margin:0 0 28px}
+.ticks li{padding-left:30px;position:relative;margin-bottom:12px;color:#c6d1e0}
+.ticks li b{color:var(--paper)}
+.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:3px;background:var(--gold);transform:rotate(45deg)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.par{will-change:transform}
+
+/* parts */
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:48px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.parts div{background:var(--panel);padding:26px}
+.parts span{color:var(--gold);font-weight:700;font-size:14px}
+.parts h3{margin:8px 0}
+.parts p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:860px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.parts{grid-template-columns:1fr}}
+.peek{margin-top:48px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+
+/* legends */
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px}
+.lg div{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);transition:border-color .3s}
+.lg div:hover{border-color:var(--gold)}
+.lg b{font-family:Lora,Georgia,serif;font-size:22px;display:block}
+.lg i{font-style:normal;color:var(--gold2);font-weight:600;font-size:14px}
+.lg p{font-size:15px;margin:8px 0 0;color:var(--mute)}
+.sub{margin-top:52px;font-family:Inter,sans-serif;font-size:15px;font-weight:700;color:var(--mute)}
+
+/* challenge */
+.challenge{background:radial-gradient(80% 90% at 80% 50%,#0f3d2c,var(--bg) 70%)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:260px}
+.days div{background:linear-gradient(180deg,#2bd08c,var(--green));border-radius:8px 8px 3px 3px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:800;color:#06291b;transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.days div:last-child{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.js .days:not(.in) div{transform:scaleY(.05)}
+.days div:nth-child(2){transition-delay:.08s}.days div:nth-child(3){transition-delay:.16s}.days div:nth-child(4){transition-delay:.24s}.days div:nth-child(5){transition-delay:.32s}.days div:nth-child(6){transition-delay:.4s}.days div:nth-child(7){transition-delay:.48s}
+@media(max-width:860px){.days{height:170px}}
+
+/* social */
+.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sl a{display:flex;align-items:center;gap:14px;padding:20px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--panel);min-height:64px;transition:border-color .3s,transform .3s}
+.sl a:hover{border-color:var(--gold);transform:translateY(-3px)}
+.sl svg{width:30px;height:30px;flex:none;fill:var(--gold)}
+.sl b{display:block}
+.sl span{font-size:14px;color:var(--mute)}
+@media(max-width:460px){.sl{grid-template-columns:1fr}}
+
+/* faq */
+.faq .wrap{max-width:900px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:#b3bfd0}
+
+.final{text-align:center;background:radial-gradient(60% 80% at 50% 100%,#163764,var(--bg) 70%)}
+.final .row{justify-content:center}
+.final .lede{margin-inline:auto}
+
+footer{border-top:1px solid var(--line);padding-block:48px;font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+footer a{color:#c6d1e0}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header id="hdr">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top"><img src="img/logo.png" alt="" width="34" height="34">ChartLegends</a>
+      <div class="links">
+        <a href="#books">Books</a>
+        <a href="#free-guide">Free guide</a>
+        <a href="#inside">Inside the book</a>
+        <a href="#legends">The legends</a>
+        <a href="#challenge">Challenge</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="btn gold" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg id="chart" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <h1 class="rv">Learn the market the way the <em>legends</em> did.</h1>
+      <p class="lede rv d1">Plain-English books for beginners on swing trading and long-term investing. Every chart pattern drawn out, the published methods of the greatest traders side by side, and a plan you can follow on Monday morning.</p>
+      <div class="row rv d2">
+        <a class="btn gold" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get The Legends' Playbook, $29</a>
+        <a class="btn ghost" data-gumroad-overlay-checkout="true" href="https://chartlegends.gumroad.com/l/patterns">Free 10-pattern guide</a>
+      </div>
+      <p class="offer rv d3" data-promo>New-year offer: code <b>CHALLENGE27</b> takes 20% off the Playbook until Jan 10, 2027. Buy before Jan 5 and the audiobook is yours free.</p>
+    </div>
+    <div class="cover-wrap rv d2"><img class="cover" id="cover" src="img/playbook-cover.jpg" width="800" height="1280" alt="Cover of The Legends' Playbook: Swing Trading and Long-Term Investing for Beginners, by the ChartLegends Team"></div>
+  </div>
+  <div class="scrollhint" aria-hidden="true">Scroll<i></i></div>
+</section>
+
+<div class="ticker" aria-label="Patterns in the book"><div id="tick"></div></div>
+
+<section class="story" id="story-sec" aria-label="How a legend reads a chart">
+  <div class="stick">
+    <div class="wrap"><h2>How a legend reads a chart</h2></div>
+    <div class="wrap stage">
+      <svg id="story" aria-hidden="true"></svg>
+      <div>
+        <div class="steps" id="steps"></div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="numbers">
+  <div class="wrap">
+    <h2 class="rv">One book. <em>Everything</em> a beginner needs.</h2>
+    <div class="facts rv d1">
+      <div><b data-n="30">30</b>illustrated chart patterns</div>
+      <div><b data-n="75">75</b>charts and illustrations</div>
+      <div><b data-n="11">11</b>legends' methods explained</div>
+      <div><b data-n="27">27</b>chapters in 6 parts</div>
+      <div><b data-n="150" data-s="+">150+</b>terms in the glossary</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="books" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Everything we make</h2>
+    <p class="lede rv d1">Start free, then go deeper. Every book is written for complete beginners and sold DRM-free.</p>
+    <div class="grid">
+      <article class="card big rv">
+        <img class="bk" src="img/playbook-cover.jpg" width="800" height="1280" alt="The Legends' Playbook cover" loading="lazy">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="pill">Book 1 · available now</span>
+          <h3 style="font-size:clamp(26px,3vw,36px);margin:0">The Legends' Playbook</h3>
+          <p>Swing trading and long-term investing for beginners: the proven methods of the world's greatest traders, with 30 illustrated chart patterns.</p>
+          <ul>
+            <li>PDF and EPUB, 223 pages, read on any device</li>
+            <li>Free reader bonuses: cheat sheet, trading journal, position-size calculator, pre-trade checklist and the 30-day paper-trading challenge</li>
+            <li>Audiobook added free for everyone who buys before Jan 5, 2027</li>
+          </ul>
+          <div class="price">$29 <span class="small" data-promo style="font-family:Inter,sans-serif;font-weight:500">$23.20 with CHALLENGE27 until Jan 10</span></div>
+          <div class="row"><a class="btn gold" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Buy the ebook</a><a class="btn ghost" href="#inside">Look inside</a></div>
+        </div>
+      </article>
+
+      <article class="card rv d1">
+        <span class="pill g">Free</span>
+        <div class="art"><img src="img/guide.jpg" width="1400" height="788" alt="The 10 Chart Patterns the Legends Watch, free guide" loading="lazy"></div>
+        <h3>The 10 Chart Patterns the Legends Watch</h3>
+        <p>A 13-page PDF: eight buy setups and two warning signs, each with its entry, stop, target and failure signal.</p>
+        <a class="btn ghost" data-gumroad-overlay-checkout="true" href="https://chartlegends.gumroad.com/l/patterns">Get it free</a>
+      </article>
+
+      <article class="card rv">
+        <span class="pill">Kindle edition</span>
+        <h3>The Legends' Playbook on Amazon</h3>
+        <p>The same book in the Kindle store, for readers who live in the Kindle app. Ebook only: the bonus tools and PDF come with the direct edition.</p>
+        <div class="price">$9.99</div>
+        <a class="btn ghost" href="https://www.amazon.com/dp/B0HSMJSR8Z">Open on Amazon</a>
+      </article>
+
+      <article class="card rv d1">
+        <span class="pill s">Arrives Jan 5, 2027</span>
+        <h3>The Legends' Playbook audiobook</h3>
+        <p>The whole book rewritten for listening, with a companion PDF of all 75 charts. Ebook and audiobook together will be $39. Buy the ebook before Jan 5 and you get the audio free.</p>
+        <a class="btn ghost" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Buy now, get audio free</a>
+      </article>
+
+      <article class="card rv d2">
+        <span class="pill g">Free with the book</span>
+        <div class="art"><img src="img/bonuses.jpg" width="1280" height="720" alt="Free reader bonuses: cheat sheet, checklist and trading journal" loading="lazy"></div>
+        <h3>Free reader bonuses</h3>
+        <p>Chart Pattern Cheat Sheet (all 30 patterns), Trading Journal, Position-Size Calculator, Pre-Trade Checklist and Plan, and the 30-Day Paper-Trading Challenge Guide.</p>
+        <a class="btn ghost" data-gumroad-overlay-checkout="true" href="https://chartlegends.gumroad.com/l/bonus">Get the bonuses</a>
+      </article>
+
+      <article class="card big rv" style="grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="pill s">Book 2 · launches Feb 2, 2027</span>
+          <h3 style="font-size:clamp(26px,3vw,36px);margin:0">The Day Trader's Playbook</h3>
+          <p>Day trading for beginners, the careful way: 25 chapters on intraday charts, risk and the new US day-trading rules. It launches as a bundle with Book 1 and both audiobooks: $59 in launch week, then $79.</p>
+        </div>
+        <a class="btn gold" href="https://challenge.thechartlegends.com/?utm_source=website&utm_medium=book2">Tell me when it's out</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="free-guide" style="background:radial-gradient(70% 80% at 85% 50%,#10284b,var(--bg) 70%)">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">Start with the <em>free</em> guide</h2>
+      <p class="lede rv d1">The 10 shapes that came up again and again before big moves, explained the way the legends used them.</p>
+      <ul class="ticks rv d2">
+        <li><b>10 patterns, one page each:</b> entry, stop, target and the failure signal</li>
+        <li><b>The legends behind them:</b> O'Neil, Darvas, Livermore, Weinstein and Minervini</li>
+        <li><b>Three safety rules:</b> risk 1% per trade, set your stop first, practise on paper</li>
+      </ul>
+      <a class="btn gold rv d3" href="https://chartlegends.gumroad.com/l/patterns">Send me the free guide</a>
+    </div>
+    <img class="par rv" data-speed="-0.06" src="img/guide-inside.jpg" width="1600" height="900" alt="Pages from the free guide: rules, cup-with-handle and head-and-shoulders top" loading="lazy">
+  </div>
+</section>
+
+<section class="band" id="inside">
+  <div class="wrap">
+    <h2 class="rv">What's inside The Legends' Playbook</h2>
+    <p class="lede rv d1">Six parts that take you from your first chart to a written trading plan. Every chapter ends with a Legend's Rule, a Beginner Mistake and a 5-minute exercise.</p>
+    <div class="parts rv" id="parts"></div>
+    <div class="peek rv"><img class="par" data-speed="-0.04" src="img/playbook-inside.jpg" width="1600" height="900" alt="Sample pages: chapter 1, the bull flag pattern page and the practice gallery" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="legends" style="background:linear-gradient(180deg,var(--bg),#081429 50%,var(--bg))">
+  <div class="wrap">
+    <h2 class="rv">The legends you'll learn from</h2>
+    <p class="lede rv d1">Their real, published methods, summarised in our own words and attributed to each of them, with their original books listed so you can read further.</p>
+    <p class="sub rv">The traders</p>
+    <div class="lg" id="traders"></div>
+    <p class="sub rv">The investors</p>
+    <div class="lg" id="investors"></div>
+    <p class="small" style="margin-top:28px">The traders and investors named are not affiliated with ChartLegends and have not endorsed our books.</p>
+  </div>
+</section>
+
+<section class="band challenge" id="challenge">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">The free 2027 Chart Challenge</h2>
+      <p class="lede rv d1">Seven days, seven short emails, one chart skill a day. Learn to read a chart before you risk a dollar.</p>
+      <ul class="ticks rv d2">
+        <li>A 5-minute lesson and one real chart to practise on each day</li>
+        <li>Built around the rules the legends lived by: stop first, small risk, patience</li>
+        <li>Free, and you can leave with one click</li>
+      </ul>
+      <a class="btn gold rv d3" href="https://challenge.thechartlegends.com/?utm_source=website&utm_medium=challenge">Join the challenge free</a>
+    </div>
+    <div class="days" id="days" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band" id="follow">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">A new chart story every day</h2>
+      <p class="lede rv d1">Short videos on what the charts did, what the legends would have done and what history says. Search @thechartlegends.</p>
+    </div>
+    <div class="sl rv d1" id="social"></div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2 class="rv">Questions</h2>
+    <div id="qa"></div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2 class="rv">Your first chart is <em>waiting</em>.</h2>
+    <p class="lede rv d1">Start with the free guide, or go all in with the Playbook.</p>
+    <div class="row rv d2">
+      <a class="btn gold" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a>
+      <a class="btn ghost" data-gumroad-overlay-checkout="true" href="https://chartlegends.gumroad.com/l/patterns">Free 10-pattern guide</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><img src="img/logo.png" alt="" width="34" height="34">ChartLegends</a>
+      <p style="margin-top:12px">Learn the market the way the legends did.</p>
+      <p>Email: <a href="mailto:hello@thechartlegends.com">hello@thechartlegends.com</a></p>
+    </div>
+    <div>
+      <div class="fl"><a href="#books">Books</a><a href="#free-guide">Free guide</a><a href="#challenge">Challenge</a><a href="#faq">FAQ</a><a href="https://chartlegends.gumroad.com/">Store</a></div>
+      <p>Educational content only. Not financial advice. Trading and investing involve risk, including the loss of your capital. Past performance of any trader or method does not guarantee future results. ChartLegends makes no income claims.</p>
+      <p>© <span id="yr">2026</span> ChartLegends. Payments and downloads are handled by Gumroad and Amazon.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Offer code runs until the end of Jan 10, 2027 (US Eastern)
+  const promoOn = new Date() < new Date('2027-01-11T05:00:00Z');
+  $$('[data-buy]').forEach(a => {
+    a.href = promoOn ? 'https://chartlegends.gumroad.com/l/playbook?code=CHALLENGE27' : 'https://chartlegends.gumroad.com/l/playbook';
+  });
+  if (!promoOn) $$('[data-promo]').forEach(e => e.remove());
+  $('#yr').textContent = Math.max(2026, new Date().getFullYear());
+
+  // content
+  const pats = ['Cup-with-handle','Bull flag','VCP','Darvas box','Ascending triangle','Flat base','Double bottom','Inverse head-and-shoulders','High tight flag','Three-weeks-tight','Pennant','Episodic pivot','Head-and-shoulders top|w','Double top|w','Bear flag|w','Spike top|w','Rounding bottom','Falling wedge','Island reversal|w','Broadening formation|w'];
+  const tk = pats.map(p => { const [n, w] = p.split('|'); return `<span class="${w ? 'w' : ''}">${n}</span>`; }).join('');
+  $('#tick').innerHTML = tk + tk;
+
+  const parts = [
+    ['Part 1','Before your first trade','How markets work, brokers and orders, the 1% risk rule and the trader\'s mind.'],
+    ['Part 2','Reading a chart','Candlesticks, trend, support and resistance, volume and the only indicators you need.'],
+    ['Part 3','The chart pattern atlas','30 patterns on one page each, then a 20-chart practice gallery with answers.'],
+    ['Part 4','How the legends hunt trades','Livermore, Darvas, O\'Neil, Weinstein, Minervini and Kullamägi, step by step, then compared.'],
+    ['Part 5','Building wealth like the great investors','Graham, Buffett, Fisher, Lynch and Bogle, and how to invest through crashes.'],
+    ['Part 6','Your playbook','Write your trading plan, set a routine and prove it with a 30-day paper-trading challenge.']
+  ];
+  $('#parts').innerHTML = parts.map(p => `<div><span>${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+
+  const traders = [
+    ['Jesse Livermore','Pivotal points','Wait for the line of least resistance, then act at the pivot.'],
+    ['Nicolas Darvas','Box theory','Buy the break out of a box, trail the stop under the next one.'],
+    ['William O\'Neil','CAN SLIM','The cup-with-handle and a hard 7–8% stop.'],
+    ['Stan Weinstein','Stage analysis','Buy in Stage 2, never in Stage 4.'],
+    ['Mark Minervini','Trend Template and VCP','Tightening pullbacks before the breakout.'],
+    ['Kristjan Kullamägi','Breakouts and episodic pivots','Small losses, big winners, and why a 40% win rate can work.']
+  ];
+  const investors = [
+    ['Benjamin Graham','Margin of safety','Buy well below what a business is worth.'],
+    ['Warren Buffett','Moats','Great businesses held for a long time.'],
+    ['Philip Fisher','Scuttlebutt','Find out what customers and rivals really think.'],
+    ['Peter Lynch','Six stock types','Know what you own, and use the PEG ratio.'],
+    ['John Bogle','The index core','Low-cost index funds as the base of a portfolio.']
+  ];
+  const lg = l => l.map((x, i) => `<div class="rv d${i % 3}"><b>${x[0]}</b><i>${x[1]}</i><p>${x[2]}</p></div>`).join('');
+  $('#traders').innerHTML = lg(traders);
+  $('#investors').innerHTML = lg(investors);
+
+  $('#days').innerHTML = [26,36,45,55,66,78,100].map((h, i) => `<div style="height:${h}%">${i + 1}</div>`).join('');
+
+  const ic = {
+    yt:'<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/>',
+    tt:'<path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.8 4.8 0 0 1-4.7-4.8Z"/>',
+    ig:'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2c-2.7 0-3 0-4.1.1C3.8 2.3 2.3 3.8 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 4.1 1.7 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c4.1-.2 5.6-1.7 5.8-5.8.1-1.100.1-1.4.1-4.1s0-3-.1-4.1c-.2-4.1-1.7-5.6-5.8-5.8C15 2 14.7 2 12 2Zm0 1.8c2.7 0 3 0 4 .1 3 .1 4 1.2 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 3-1.2 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-3-.1-4-1.2-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5 5 4 7.9 3.9c1-.1 1.3-.1 4.1-.1Z"/>',
+    fb:'<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/>'
+  };
+  const social = [
+    ['yt','YouTube','https://www.youtube.com/@thechartlegends','Shorts and longer lessons'],
+    ['tt','TikTok','https://www.tiktok.com/@thechartlegends','Daily chart stories'],
+    ['ig','Instagram','https://www.instagram.com/thechartlegends/','Reels and carousels'],
+    ['fb','Facebook','https://www.facebook.com/1562924670233278','Videos and posts']
+  ];
+  $('#social').innerHTML = social.map(s => `<a href="${s[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[s[0]]}</svg><div><b>${s[1]}</b><span>${s[3]}</span></div></a>`).join('');
+
+  const qa = [
+    ['Is this financial advice?','No. Our books and videos are education. They teach how well-known traders and investors described their own methods, and how to practise on paper before risking money. They don\'t tell you what to buy.'],
+    ['I\'ve never placed a trade. Is this for me?','Yes. The Playbook starts from zero: what a stock is, how to place an order, and how to size a trade so one mistake can\'t do serious damage. It ends with a 30-day paper-trading challenge, so you practise before you use real money.'],
+    ['What do I get when I buy on Gumroad?','The PDF and EPUB editions, instant download, no DRM, plus the free reader bonuses. Buyers before Jan 5, 2027 also get the audiobook when it arrives.'],
+    ['What is the difference between the Kindle and the direct edition?','The Kindle edition ($9.99) is the ebook only, read in the Kindle app. The direct edition ($29) adds the print-quality PDF with large charts, the EPUB, the bonus tools and the audiobook offer.'],
+    ['Will prices change?','The Playbook is $29. The ebook and audiobook together will be $39 from Jan 5, 2027. The two-book bundle launches at $59 on Feb 2, 2027 and moves to $79 a week later.'],
+    ['How do I get in touch?','Email hello@thechartlegends.com. A real person reads every message.']
+  ];
+  $('#qa').innerHTML = qa.map((q, i) => `<details class="rv"${i === 0 ? ' open' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+
+  // a seeded price path: fall, base, pivot, breakout
+  const series = (n, seed) => {
+    let v = 60; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280; const out = [];
+    for (let i = 0; i < n; i++) {
+      const t = i / n;
+      const d = t < .3 ? -1.5 : t < .58 ? (t < .45 ? .35 : -.25) : t < .68 ? .05 : 1.7;
+      const o = v; v = v + d + (r() - .5) * 3;
+      out.push({o, c: v, h: Math.max(o, v) + r() * 2, l: Math.min(o, v) - r() * 2, vol: .35 + r() * .4 + (t > .68 && t < .78 ? .6 : 0)});
+    }
+    return out;
+  };
+  const candles = (pts, W, H, upto, top, span, op) => {
+    const all = pts.flatMap(p => [p.h, p.l]); const mx = Math.max(...all), mn = Math.min(...all);
+    const y = p => H * top + (mx - p) / (mx - mn) * H * span; const bw = W / pts.length;
+    let s = '';
+    pts.forEach((p, i) => {
+      if (i >= upto) return;
+      const x = i * bw + bw / 2, c = p.c >= p.o ? '#1FA971' : '#E0473E';
+      const a = y(Math.max(p.o, p.c)), b = y(Math.min(p.o, p.c));
+      s += `<line x1="${x}" x2="${x}" y1="${y(p.h)}" y2="${y(p.l)}" stroke="${c}" stroke-width="1.4" opacity="${op}"/>`;
+      s += `<rect x="${x - bw * .3}" y="${a}" width="${bw * .6}" height="${Math.max(2, b - a)}" rx="1" fill="${c}" opacity="${op}"/>`;
+      s += `<rect x="${x - bw * .3}" y="${H - p.vol * H * .12}" width="${bw * .6}" height="${p.vol * H * .12}" fill="${c}" opacity="${op * .35}"/>`;
+    });
+    return {s, y, bw};
+  };
+
+  // hero chart: draws in on load
+  const hero = $('#chart');
+  let heroPts = null, heroN = 0, heroShown = 0;
+  const drawHero = () => {
+    const W = hero.clientWidth, H = hero.clientHeight; if (!W || !H) return;
+    const n = Math.max(30, Math.round(W / 24));
+    if (n !== heroN) { heroN = n; heroPts = series(n, 7); }
+    hero.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    hero.innerHTML = candles(heroPts, W, H, heroShown, .14, .6, .5).s;
+  };
+  const roHero = new ResizeObserver(drawHero); roHero.observe(hero);
+  if (calm) { heroShown = 1e9; drawHero(); }
+  else { const grow = () => { heroShown += 1; drawHero(); if (heroShown < heroN) setTimeout(grow, 28); }; grow(); }
+
+  // scroll story
+  const steps = [
+    ['Stage 1','The fall','Prices slide and the news is scary. Most beginners panic and sell here, or buy too early hoping for a bounce.'],
+    ['Stage 2','The base','The legends wait. Selling dries up and price moves sideways. Weinstein called this Stage 1; Darvas drew boxes around it.'],
+    ['Stage 3','The pivot','A line forms where sellers keep stopping price. Before any buy, the stop is set first, so the risk is known: 1% of the account.'],
+    ['Stage 4','The breakout','Price clears the pivot on heavy volume. Small loss if wrong, a big move if right. That is the whole game.']
+  ];
+  $('#steps').innerHTML = steps.map(s => `<div class="step"><span>${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
+  $('#dots').innerHTML = steps.map(() => '<i></i>').join('');
+  const sv = $('#story'), sec = $('#story-sec');
+  const sPts = series(64, 11);
+  let sP = -1;
+  const drawStory = p => {
+    const W = sv.clientWidth, H = sv.clientHeight; if (!W || !H) return;
+    const n = sPts.length, upto = Math.max(3, Math.round(n * Math.min(1, p * 1.08)));
+    const {s, y, bw} = candles(sPts, W, H, upto, .06, .68, .95);
+    let extra = '';
+    const piv = Math.max(...sPts.slice(Math.round(n * .3), Math.round(n * .66)).map(q => q.h));
+    const stop = Math.min(...sPts.slice(Math.round(n * .55), Math.round(n * .68)).map(q => q.l));
+    if (p > .5) extra += `<line x1="${n * .3 * bw}" x2="${W}" y1="${y(piv)}" y2="${y(piv)}" stroke="#D4A72C" stroke-width="2" stroke-dasharray="7 6"/><text x="${W - 6}" y="${y(piv) - 10}" fill="#D4A72C" font-size="14" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">Pivot</text>`;
+    if (p > .6) extra += `<line x1="${n * .55 * bw}" x2="${W}" y1="${y(stop)}" y2="${y(stop)}" stroke="#E0473E" stroke-width="2" stroke-dasharray="7 6"/><text x="${W - 6}" y="${y(stop) + 22}" fill="#E0473E" font-size="14" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">Stop</text>`;
+    if (p > .78) { const bi = sPts.findIndex((q, i) => i > n * .6 && q.c > piv); if (bi > 0) extra += `<circle cx="${bi * bw + bw / 2}" cy="${y(piv)}" r="18" fill="none" stroke="#D4A72C" stroke-width="3"/>`; }
+    sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    sv.innerHTML = s + extra;
+    const k = Math.min(3, Math.floor(p * 4));
+    $$('.step').forEach((e, i) => e.classList.toggle('on', i === k));
+    $$('#dots i').forEach((e, i) => e.classList.toggle('on', i <= k));
+  };
+  const roStory = new ResizeObserver(() => drawStory(Math.max(0, sP))); roStory.observe(sv);
+
+  // scroll-driven effects
+  const hdr = $('#hdr'), bar = $('#bar'), cover = $('#cover'), pars = $$('.par');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const sy = scrollY, vh = innerHeight, doc = document.documentElement.scrollHeight - vh;
+    hdr.classList.toggle('solid', sy > 30);
+    bar.style.transform = `scaleX(${doc > 0 ? sy / doc : 0})`;
+    const r = sec.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+    if (Math.abs(p - sP) > .004) { sP = p; drawStory(p); }
+    if (calm) return;
+    const h = Math.min(1, sy / vh);
+    cover.style.transform = `rotateY(${-14 + h * 14}deg) rotateX(${4 - h * 4}deg) translateY(${h * 60}px) scale(${1 - h * .08})`;
+    hero.style.transform = `translateY(${sy * .3}px)`;
+    pars.forEach(el => { const b = el.getBoundingClientRect(); el.style.transform = `translateY(${(b.top + b.height / 2 - vh / 2) * +el.dataset.speed}px)`; });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // reveal + count-up
+  const countUp = el => {
+    const end = +el.dataset.n, suf = el.dataset.s || ''; if (calm) return;
+    const t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - (1 - k) ** 3)) + suf; if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if (e.target.classList.contains('facts')) $$('[data-n]').forEach(countUp);
+    io.unobserve(e.target);
+  }), {threshold: .15, rootMargin: '0px 0px -40px 0px'});
+  $$('.rv, #days').forEach(el => io.observe(el));
+
+  // card spotlight follows the pointer
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const b = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - b.left}px`); c.style.setProperty('--my', `${e.clientY - b.top}px`);
+  }));
+}
+</script>
+<!-- Gumroad overlay checkout: buyers pay in a pop-up on this page -->
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>
