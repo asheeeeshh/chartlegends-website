@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debate League · ChartLegends</title>
+<meta name="description" content="The ChartLegends Debate League: comment your closing-price guess on each night's ChartLegends Debate. Guesses are scored on the real close, the top 10 are listed here, and #1 wins The Legends' Playbook free.">
+<link rel="canonical" href="https://thechartlegends.com/league/">
+<meta property="og:title" content="ChartLegends Debate League">
+<meta property="og:description" content="Guess the close. Beat the crowd. Win The Legends' Playbook.">
+<meta property="og:url" content="https://thechartlegends.com/league/">
+<meta property="og:image" content="https://thechartlegends.com/img/guide.jpg">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080f;--panel:#0c1628;--gold:#D4A72C;--gold2:#f0c75a;--green:#1FA971;--red:#E0473E;--paper:#F7F5F0;--mute:#9aa8bd;--line:#1c2b45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(42px,7vw,88px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,44px)}
+h1 em{font-style:italic;font-weight:600;color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,100px)}
+.lede{font-size:clamp(18px,1.7vw,21px);color:#c6d1e0;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a0f1a}
+.ghost{border-color:#33476a;background:rgba(255,255,255,.03)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header{position:sticky;top:0;z-index:5;background:rgba(5,8,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lora,Georgia,serif;font-weight:700;font-size:21px}
+.brand img{width:34px;height:34px;border-radius:50%}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:#b8c4d6}.links a[aria-current]{color:var(--gold2)}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
+.hero{background:radial-gradient(80% 90% at 80% 30%,#123058,var(--bg) 70%)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:40px}
+.steps div{background:var(--panel);padding:24px}
+.steps b{display:block;font-family:Lora,Georgia,serif;font-size:24px;margin-bottom:6px}
+.steps span{color:var(--gold);font-weight:700;font-size:14px}
+.steps p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.board{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{font-variant-numeric:tabular-nums}
+tr.top td{background:rgba(212,167,44,.1)}
+tr.top td:first-child{color:var(--gold2);font-weight:700}
+.empty{padding:48px 24px;text-align:center}
+.empty b{display:block;font-family:Lora,Georgia,serif;font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.empty p{color:var(--mute);margin:0}
+.meta{color:var(--mute);font-size:14px;margin:12px 0 0}
+.rules{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:#c6d1e0}
+.rules li b{color:var(--paper);display:block}
+@media(max-width:700px){.rules{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-block:40px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><img src="../img/logo.png" alt="" width="34" height="34">ChartLegends</a>
+      <div class="links">
+        <a href="/#books">Books</a>
+        <a href="/#free-guide">Free guide</a>
+        <a href="/#challenge">Challenge</a>
+        <a href="/league/" aria-current="page">Debate League</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <a class="btn gold" href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band hero">
+  <div class="wrap">
+    <h1>Guess the close. <em>Beat the crowd.</em></h1>
+    <p class="lede">Every night's ChartLegends Debate asks one question: where will this stock close on Dec 31? Comment your price. We score every guess against the real close, list the top 10 here, and the closest guess wins The Legends' Playbook free.</p>
+    <div class="row">
+      <a class="btn gold" href="https://www.youtube.com/@thechartlegends/shorts">Comment your guess</a>
+      <a class="btn ghost" href="#rules">Read the rules</a>
+    </div>
+    <div class="steps">
+      <div><span>Step 1</span><b>Watch the Debate</b><p>Bull or bear? Each night at 7 PM ET we put both sides of one stock's fight on screen.</p></div>
+      <div><span>Step 2</span><b>Comment your price</b><p>Your Dec 31 closing price for that stock, in the comments on YouTube, TikTok, Instagram or Facebook.</p></div>
+      <div><span>Step 3</span><b>We score it</b><p>Error % = how far your guess is from the real Dec 31 close. Smallest error wins.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="board" style="padding-top:0">
+  <div class="wrap">
+    <h2>Top 10</h2>
+    <div class="board" id="out"></div>
+    <p class="meta" id="meta"></p>
+  </div>
+</section>
+
+<section class="band" id="rules" style="padding-top:0">
+  <div class="wrap">
+    <h2>Rules</h2>
+    <ul class="rules">
+      <li><b>Free to enter</b>No purchase needed. Commenting is the only way in.</li>
+      <li><b>One guess per person per Debate</b>If you comment more than once, your first guess counts.</li>
+      <li><b>Public usernames only</b>We list the username shown on the platform where you commented, and nothing else.</li>
+      <li><b>Scored on the real close</b>Error % is |guess − close| ÷ close, using the official Dec 31 closing price. Ties go to the earlier comment.</li>
+      <li><b>The prize</b>#1 gets The Legends' Playbook (ebook) free. We contact the winner by replying to their comment.</li>
+      <li><b>Education, not advice</b>This is a game about reading charts. Nothing here is financial advice or a prediction we endorse.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">ChartLegends</a> · <a href="mailto:hello@thechartlegends.com">hello@thechartlegends.com</a></p>
+    <p>Educational content only. Not financial advice. Trading and investing involve risk, including the loss of your capital.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Fill in after the Dec 31 close: one row per entrant, best first.
+  // {user, platform, stock, guess, close}
+  const results = [];
+  const week = 'Week 1';
+  const resultsDate = 'Jan 1, 2027';
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const out = document.getElementById('out'), meta = document.getElementById('meta');
+  if (!results.length) {
+    out.innerHTML = `<div class="empty"><b>${week} results on ${resultsDate}</b><p>Comment your Dec 31 closing price on any ChartLegends Debate to get on the board.</p></div>`;
+  } else {
+    const rows = results.map(r => ({...r, err: Math.abs(r.guess - r.close) / r.close * 100}))
+      .sort((a, b) => a.err - b.err).slice(0, 10);
+    out.innerHTML = `<div class="scroll"><table><thead><tr><th>Rank</th><th>Username</th><th>Stock</th><th>Guess</th><th>Close</th><th>Error</th></tr></thead><tbody>${
+      rows.map((r, i) => `<tr class="${i === 0 ? 'top' : ''}"><td>${i + 1}</td><td>${esc(r.user)}${r.platform ? ` <span style="color:var(--mute)">(${esc(r.platform)})</span>` : ''}</td><td>${esc(r.stock)}</td><td class="n">$${Number(r.guess).toFixed(2)}</td><td class="n">$${Number(r.close).toFixed(2)}</td><td class="n">${r.err.toFixed(2)}%</td></tr>`).join('')
+    }</tbody></table></div>`;
+    meta.textContent = `${week} · scored on the Dec 31, 2026 close`;
+  }
+}
+</script>
+</body>
+</html>
