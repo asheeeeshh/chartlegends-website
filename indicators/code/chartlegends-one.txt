@@ -1,0 +1,328 @@
+//@version=6
+// ChartLegends One: trend, support/resistance and intraday signals on one chart.
+// Every signal is decided on a closed bar and is never moved or removed afterwards.
+// Education only. Past results on a chart do not predict future results.
+indicator("ChartLegends One - Trend, Levels and Intraday Signals", "CL One", overlay = true, behind_chart = false, max_lines_count = 100, max_labels_count = 500, max_bars_back = 1000)
+
+const string G_SIG = "Signals (intraday charts only)"
+const string G_TRD = "Trend"
+const string G_LVL = "Support and resistance"
+const string G_DSP = "Display"
+
+bool   showSig   = input.bool(true, "Show buy and sell signals", group = G_SIG)
+string dirIn     = input.string("Buy and sell", "Direction", ["Buy and sell", "Buy only"], group = G_SIG, tooltip = "Sell signals are short setups. Choose 'Buy only' if you do not short.")
+bool   useOrb    = input.bool(true, "Setup 1: opening range breakout", group = G_SIG)
+bool   usePull   = input.bool(true, "Setup 2: pullback to VWAP", group = G_SIG)
+int    orMin     = input.int(15, "Opening range, minutes", minval = 1, maxval = 120, group = G_SIG)
+float  minRvol   = input.float(1.2, "Minimum relative volume", minval = 0, step = 0.1, group = G_SIG, tooltip = "Volume of the signal bar divided by the average of the last 20 bars. 0 turns the filter off.")
+float  targetR   = input.float(2.0, "Target, multiple of risk (R)", minval = 0.5, step = 0.5, group = G_SIG)
+int    maxPerDay = input.int(3, "Most signals per day", minval = 1, maxval = 20, group = G_SIG)
+float  costPct   = input.float(0.02, "Cost per round trip, %", minval = 0, step = 0.01, group = G_SIG, tooltip = "Spread, slippage and fees. Taken off every result in the scorecard.")
+
+string alertFmt  = input.string("Plain text", "Alert message", ["Plain text", "JSON for webhooks"], group = G_SIG, tooltip = "Create one alert on this indicator and choose 'Any alert() function call'.")
+
+string tfA = input.timeframe("60", "Middle timeframe", group = G_TRD)
+string tfB = input.timeframe("D", "Big timeframe", group = G_TRD)
+int    fastLen = input.int(20, "Fast average", minval = 2, group = G_TRD)
+int    slowLen = input.int(50, "Slow average", minval = 3, group = G_TRD)
+
+bool  showLvl  = input.bool(true, "Show support and resistance", group = G_LVL)
+int   pivLen   = input.int(10, "Swing size, bars each side", minval = 2, maxval = 50, group = G_LVL)
+int   perSide  = input.int(3, "Levels above and below price", minval = 1, maxval = 8, group = G_LVL)
+int   minTouch = input.int(2, "Fewest touches to draw a level", minval = 1, group = G_LVL)
+bool  showDay  = input.bool(true, "Show yesterday's high and low", group = G_LVL)
+
+string view    = input.string("Clean", "View", ["Clean", "Full"], group = G_DSP, tooltip = "Clean keeps the chart almost empty and shows only what matters now. Full shows the history and every number.")
+bool   full    = view == "Full"
+bool   showPanel = input.bool(true, "Show panel", group = G_DSP)
+bool   showCard  = input.bool(true, "Show scorecard in panel", group = G_DSP)
+bool   showCloud = input.bool(true, "Show trend cloud", group = G_DSP)
+string posIn     = input.string("Top right", "Panel position", ["Top right", "Bottom right", "Bottom left"], group = G_DSP)
+
+const color C_UP   = #1f9d6b
+const color C_DN   = #d1495b
+const color C_GOLD = #c9a24b
+const color C_NAVY = #0f1b33
+const color C_GREY = #8a93a6
+const color C_TXT  = #f4efe2
+const color P_UP   = #4fd1a0
+const color P_DN   = #ff8a95
+
+// ---------- Trend ----------
+f_trend() =>
+    float f = ta.ema(close, fastLen)
+    float s = ta.ema(close, slowLen)
+    f > s and close > s ? 1 : f < s and close < s ? -1 : 0
+
+// The previous, finished higher-timeframe bar is used, so the reading cannot change later.
+f_trendPrev() =>
+    int t = f_trend()
+    t[1]
+
+f_atLeastChart(string tf) =>
+    timeframe.in_seconds(tf) < timeframe.in_seconds() ? timeframe.period : tf
+
+int trendNow = f_trend()
+int trendA   = request.security(syminfo.tickerid, f_atLeastChart(tfA), f_trendPrev(), lookahead = barmerge.lookahead_on)
+int trendB   = request.security(syminfo.tickerid, f_atLeastChart(tfB), f_trendPrev(), lookahead = barmerge.lookahead_on)
+int score    = nz(trendNow) + nz(trendA) + nz(trendB)
+
+float emaF = ta.ema(close, fastLen)
+float emaS = ta.ema(close, slowLen)
+// In the clean view, day lines are drawn for the newest day only.
+bool  drawDay = full or (last_bar_time - time < 4 * 86400000 and dayofmonth == dayofmonth(last_bar_time))
+color cloudCol = score >= 2 ? C_UP : score <= -2 ? C_DN : C_GREY
+pF = plot(showCloud ? emaF : na, "Fast average", color.new(cloudCol, full ? 30 : 100), 1, display = display.all - display.price_scale - display.status_line)
+pS = plot(showCloud ? emaS : na, "Slow average", color.new(cloudCol, full ? 30 : 100), 1, display = display.all - display.price_scale - display.status_line)
+fill(pF, pS, color.new(cloudCol, 82), "Trend cloud")
+
+// ---------- Support and resistance from swing history ----------
+type Level
+    float price
+    int   touches
+    int   lastBar
+
+var array<Level> levels = array.new<Level>()
+float atr = ta.atr(14)
+float tol = nz(ta.atr(50), nz(atr, syminfo.mintick)) * 0.5
+
+f_addTouch(float p, int b) =>
+    int   best = -1
+    float bestDist = tol
+    if levels.size() > 0
+        for i = 0 to levels.size() - 1
+            float d = math.abs(levels.get(i).price - p)
+            if d <= bestDist
+                bestDist := d
+                best := i
+    if best >= 0
+        Level l = levels.get(best)
+        l.price   := (l.price * l.touches + p) / (l.touches + 1)
+        l.touches += 1
+        l.lastBar := b
+    else
+        if levels.size() >= 60
+            int   weakest = 0
+            float low_ = 1e10
+            for i = 0 to levels.size() - 1
+                Level l = levels.get(i)
+                float s = l.touches - (b - l.lastBar) / 1000.0
+                if s < low_
+                    low_ := s
+                    weakest := i
+            levels.remove(weakest)
+        levels.push(Level.new(p, 1, b))
+    levels.size()
+
+float ph = ta.pivothigh(pivLen, pivLen)
+float pl = ta.pivotlow(pivLen, pivLen)
+if not na(ph)
+    f_addTouch(ph, bar_index - pivLen)
+if not na(pl)
+    f_addTouch(pl, bar_index - pivLen)
+
+[pdh, pdl] = request.security(syminfo.tickerid, "D", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+bool dayLines = showDay and drawDay and timeframe.isintraday
+plot(dayLines and pdh == pdh[1] ? pdh : na, "Yesterday's high", color.new(C_GOLD, 25), 1, plot.style_linebr, show_last = 400, display = display.all - display.price_scale - display.status_line)
+plot(dayLines and pdl == pdl[1] ? pdl : na, "Yesterday's low", color.new(C_GOLD, 25), 1, plot.style_linebr, show_last = 400, display = display.all - display.price_scale - display.status_line)
+
+var array<line>  lvLines  = array.new<line>()
+var array<label> lvLabels = array.new<label>()
+
+f_drawNearest(bool above) =>
+    array<float> used = array.new<float>()
+    for n = 1 to (full ? perSide : 1)
+        int   pick = -1
+        float dist = 1e10
+        if levels.size() > 0
+            for i = 0 to levels.size() - 1
+                Level l = levels.get(i)
+                bool side = above ? l.price > close : l.price <= close
+                float d = math.abs(l.price - close)
+                if side and l.touches >= minTouch and d < dist and not used.includes(l.price)
+                    dist := d
+                    pick := i
+        if pick >= 0
+            Level l = levels.get(pick)
+            used.push(l.price)
+            color c = above ? C_DN : C_UP
+            int w = l.touches >= 5 ? 3 : l.touches >= 3 ? 2 : 1
+            lvLines.push(line.new(full ? math.max(l.lastBar, bar_index - 400) : bar_index - 30, l.price, bar_index + 4, l.price, color = color.new(c, 25), width = w))
+            lvLabels.push(label.new(bar_index + 4, l.price, (full ? (above ? "Resistance " : "Support ") : "") + str.tostring(l.price, format.mintick) + (full ? " (" : "  ") + str.tostring(l.touches) + (full ? " touches)" : "x"), style = above ? label.style_label_lower_right : label.style_label_upper_right, color = color.new(c, 100), textcolor = c, size = size.small))
+    used.size()
+
+if barstate.islast and showLvl
+    for x in lvLines
+        x.delete()
+    for x in lvLabels
+        x.delete()
+    lvLines.clear()
+    lvLabels.clear()
+    f_drawNearest(true)
+    f_drawNearest(false)
+
+// ---------- Intraday session ----------
+bool intraday = timeframe.isintraday and timeframe.in_seconds() <= math.min(orMin, 60) * 60
+bool rth      = session.ismarket
+bool dayStart = session.isfirstbar_regular
+bool dayEnd   = session.islastbar_regular
+
+float vwapV = ta.vwap(hlc3, dayStart)
+plot(intraday and rth and drawDay ? vwapV : na, "VWAP", C_GOLD, 2, plot.style_linebr, display = display.all - display.price_scale - display.status_line)
+
+var float orH = na
+var float orL = na
+var int   orT = na
+var int   sigToday = 0
+var bool  orbUpDone = false
+var bool  orbDnDone = false
+if dayStart
+    orH := high
+    orL := low
+    orT := time
+    sigToday := 0
+    orbUpDone := false
+    orbDnDone := false
+bool inOr    = not na(orT) and time < orT + orMin * 60000
+bool orReady = not na(orT) and not inOr and rth
+if inOr and rth
+    orH := math.max(orH, high)
+    orL := math.min(orL, low)
+plot(intraday and orReady and full ? orH : na, "Opening range high", color.new(C_GREY, 20), 1, plot.style_linebr, display = display.all - display.price_scale - display.status_line)
+plot(intraday and orReady and full ? orL : na, "Opening range low", color.new(C_GREY, 20), 1, plot.style_linebr, display = display.all - display.price_scale - display.status_line)
+
+float avgVol = ta.sma(volume, 20)[1]
+float rvol   = avgVol > 0 ? volume / avgVol : na
+bool  volOk  = minRvol == 0 or na(rvol) or rvol >= minRvol
+
+// ---------- Setups ----------
+bool allowShort = dirIn == "Buy and sell"
+bool canLook    = barstate.isconfirmed and intraday and orReady and not dayEnd
+bool orbUp  = canLook and useOrb and not orbUpDone and close > orH and close > vwapV and score >= 1 and volOk
+bool orbDn  = canLook and useOrb and not orbDnDone and close < orL and close < vwapV and score <= -1 and volOk
+bool pullUp = canLook and usePull and score >= 2 and low <= vwapV and close > vwapV and close > open and close[1] > vwapV[1] and volOk
+bool pullDn = canLook and usePull and score <= -2 and high >= vwapV and close < vwapV and close < open and close[1] < vwapV[1] and volOk
+
+float swingLo = ta.lowest(low, 3)
+float swingHi = ta.highest(high, 3)
+
+// ---------- One trade at a time, scored in R after costs ----------
+var int   pos    = 0
+var float entry  = na
+var float stopP  = na
+var float targP  = na
+var float risk   = na
+var int   trades = 0
+var int   wins   = 0
+var float sumR   = 0.0
+var float sumR2  = 0.0
+var float gainR  = 0.0
+var float lossR  = 0.0
+var line  lnS    = na
+var line  lnT    = na
+
+bool  buySig  = false
+bool  sellSig = false
+bool  exitSig = false
+float exitPx  = na
+
+f_book(float px) =>
+    float r = pos * (px - entry) / risk - entry * costPct / 100 / risk
+    r
+
+if pos != 0 and barstate.isconfirmed
+    if dayStart
+        exitPx := close[1]
+    else if pos == 1
+        exitPx := low <= stopP ? math.min(open, stopP) : high >= targP ? math.max(open, targP) : dayEnd ? close : na
+    else
+        exitPx := high >= stopP ? math.max(open, stopP) : low <= targP ? math.min(open, targP) : dayEnd ? close : na
+    if na(exitPx)
+        lnS.set_x2(bar_index)
+        lnT.set_x2(bar_index)
+    else
+        float r = f_book(exitPx)
+        trades += 1
+        sumR   += r
+        sumR2  += r * r
+        if r > 0
+            wins  += 1
+            gainR += r
+        else
+            lossR -= r
+        pos := 0
+        exitSig := true
+        if not full
+            lnS.delete()
+            lnT.delete()
+
+if showSig and pos == 0 and not exitSig and sigToday < maxPerDay
+    int d = orbUp or pullUp ? 1 : (orbDn or pullDn) and allowShort ? -1 : 0
+    if d != 0
+        float rawStop = d == 1 ? (orbUp ? (orH + orL) / 2 : swingLo - atr * 0.1) : (orbDn ? (orH + orL) / 2 : swingHi + atr * 0.1)
+        float minDist = atr * 0.75
+        float dist    = math.max(d * (close - rawStop), minDist)
+        // Skip when the stop would have to sit too far away.
+        if dist <= atr * 4
+            pos   := d
+            entry := close
+            risk  := dist
+            stopP := close - d * dist
+            targP := close + d * dist * targetR
+            sigToday += 1
+            buySig  := d == 1
+            sellSig := d == -1
+            lnS := line.new(bar_index, stopP, bar_index + 1, stopP, color = C_DN, style = line.style_dashed)
+            lnT := line.new(bar_index, targP, bar_index + 1, targP, color = C_UP, style = line.style_dashed)
+            string kind = orbUp or orbDn ? "Opening range breakout" : "VWAP pullback"
+            string tip  = kind + "\nEntry " + str.tostring(entry, format.mintick) + "\nStop " + str.tostring(stopP, format.mintick) + "\nTarget " + str.tostring(targP, format.mintick)
+            label.new(bar_index, d == 1 ? low : high, not full ? "" : d == 1 ? "BUY" : "SELL", yloc = d == 1 ? yloc.belowbar : yloc.abovebar, style = full ? (d == 1 ? label.style_label_up : label.style_label_down) : d == 1 ? label.style_triangleup : label.style_triangledown, color = d == 1 ? C_UP : C_DN, textcolor = color.white, size = full ? size.small : size.tiny, tooltip = tip)
+            string json = '{"ticker":"' + syminfo.ticker + '","side":"' + (d == 1 ? "buy" : "sell") + '","setup":"' + kind + '","entry":' + str.tostring(entry) + ',"stop":' + str.tostring(stopP) + ',"target":' + str.tostring(targP) + '}'
+            alert(alertFmt == "Plain text" ? (d == 1 ? "BUY setup " : "SELL setup ") + syminfo.ticker + " " + tip : json, alert.freq_once_per_bar_close)
+if canLook and close > orH
+    orbUpDone := true
+if canLook and close < orL
+    orbDnDone := true
+
+plotshape(exitSig and full ? exitPx : na, "Trade closed", shape.xcross, location.absolute, C_GREY, size = size.tiny)
+alertcondition(buySig, "Buy setup", "Buy setup on {{ticker}} at {{close}}")
+alertcondition(sellSig, "Sell setup", "Sell setup on {{ticker}} at {{close}}")
+alertcondition(exitSig, "Trade closed", "Trade closed on {{ticker}}")
+alertcondition(score == 3 and score[1] != 3, "All timeframes up", "All timeframes up on {{ticker}}")
+alertcondition(score == -3 and score[1] != -3, "All timeframes down", "All timeframes down on {{ticker}}")
+
+// ---------- Panel ----------
+f_word(int t) => t > 0 ? "Up" : t < 0 ? "Down" : "Mixed"
+f_col(int t)  => t > 0 ? P_UP : t < 0 ? P_DN : C_GREY
+string tpos = posIn == "Top right" ? position.top_right : posIn == "Bottom right" ? position.bottom_right : position.bottom_left
+var table tb = table.new(tpos, 2, 11, bgcolor = color.new(C_NAVY, 8))
+f_row(int r, string a, string b, color c) =>
+    tb.cell(0, r, a, text_color = C_TXT, text_halign = text.align_left, text_size = size.small)
+    tb.cell(1, r, b, text_color = c, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast and showPanel
+    f_row(0, "ChartLegends One", score >= 2 ? "UPTREND" : score <= -2 ? "DOWNTREND" : "NO CLEAR TREND", score >= 2 ? P_UP : score <= -2 ? P_DN : C_GOLD)
+    if not full
+        float a = trades > 0 ? sumR / trades : 0
+        f_row(1, "Now", not intraday ? "Signals need " + str.tostring(math.min(orMin, 60)) + " min or less" : pos == 1 ? "Buy open" : pos == -1 ? "Sell open" : "Waiting", pos == 1 ? P_UP : pos == -1 ? P_DN : C_TXT)
+        if intraday and showCard
+            f_row(2, "Record here", trades < 30 ? str.tostring(trades) + " signals, too few" : str.tostring(100.0 * wins / trades, "#") + "% won, " + str.tostring(a, "+0.00;-0.00") + "R", trades < 30 ? C_GREY : a > 0 ? P_UP : P_DN)
+    else
+        f_row(1, "This chart", f_word(trendNow), f_col(trendNow))
+        f_row(2, "Timeframe " + f_atLeastChart(tfA), f_word(trendA), f_col(trendA))
+        f_row(3, "Timeframe " + f_atLeastChart(tfB), f_word(trendB), f_col(trendB))
+        if not intraday
+            f_row(4, "Signals", "Use a chart of " + str.tostring(math.min(orMin, 60)) + " min or less", C_GOLD)
+        else
+            f_row(4, "Now", pos == 1 ? "Buy open" : pos == -1 ? "Sell open" : "Waiting", pos == 1 ? P_UP : pos == -1 ? P_DN : C_TXT)
+            if showCard
+                float avgR = trades > 0 ? sumR / trades : 0
+                f_row(5, "Past signals here", str.tostring(trades), C_TXT)
+                f_row(6, "Won", trades > 0 ? str.tostring(100.0 * wins / trades, "#") + "%" : "-", C_TXT)
+                f_row(7, "Average result", str.tostring(avgR, "0.00") + " R", avgR > 0 ? P_UP : P_DN)
+                f_row(8, "Profit factor", lossR > 0 ? str.tostring(gainR / lossR, "0.00") : "-", C_TXT)
+                // The verdict asks whether the average is more than two standard errors away from zero.
+                float sd = trades > 1 ? math.sqrt(math.max(sumR2 / trades - avgR * avgR, 0) * trades / (trades - 1)) : na
+                float t  = sd > 0 ? avgR / (sd / math.sqrt(trades)) : 0
+                f_row(9, "Verdict", trades < 30 ? "Too few to judge" : t >= 2 ? "Worked here so far" : t <= -2 ? "Lost here, skip" : "Could be luck", trades < 30 ? C_GOLD : t >= 2 ? P_UP : t <= -2 ? P_DN : C_GREY)
+                f_row(10, "After costs", str.tostring(costPct) + "% a trade", C_GREY)

@@ -1,0 +1,216 @@
+//@version=6
+// ChartLegends Stages: which of the four stages a stock is in (30-week average, after Stan Weinstein's
+// published method) and how many of eight uptrend tests it passes (after Mark Minervini's published template).
+// Test 8 here compares the stock with a benchmark. It is not a percentile rating.
+// The scanner runs the same rules on ten symbols of your choice and ranks them by strength against the benchmark.
+// Not affiliated with or endorsed by either author. Education only.
+indicator("ChartLegends Stages - Four Stages and Uptrend Checklist", "CL Stages", overlay = true, behind_chart = false, max_labels_count = 200)
+
+string bench   = input.symbol("AMEX:SPY", "Benchmark")
+float  slopeMin = input.float(0.5, "Flat zone: 30-week average moves less than this % in 4 weeks", minval = 0, step = 0.1)
+string view    = input.string("Clean", "View", ["Clean", "Full"], tooltip = "Clean keeps the chart almost empty and shows only what matters now. Full shows the history and every number.")
+bool   full    = view == "Full"
+bool   showBg  = input.bool(true, "Colour the background by stage")
+bool   showTbl = input.bool(true, "Show checklist")
+const string G_W = "Watchlist scanner"
+bool   showWl  = input.bool(false, "Scan a watchlist", group = G_W)
+string w0 = input.symbol("NASDAQ:AAPL", "Symbol 1", group = G_W)
+string w1 = input.symbol("NASDAQ:MSFT", "Symbol 2", group = G_W)
+string w2 = input.symbol("NASDAQ:NVDA", "Symbol 3", group = G_W)
+string w3 = input.symbol("NASDAQ:AMZN", "Symbol 4", group = G_W)
+string w4 = input.symbol("NASDAQ:GOOGL", "Symbol 5", group = G_W)
+string w5 = input.symbol("NASDAQ:META", "Symbol 6", group = G_W)
+string w6 = input.symbol("NASDAQ:TSLA", "Symbol 7", group = G_W)
+string w7 = input.symbol("NASDAQ:AMD", "Symbol 8", group = G_W)
+string w8 = input.symbol("NYSE:JPM", "Symbol 9", group = G_W)
+string w9 = input.symbol("NYSE:XOM", "Symbol 10", group = G_W)
+
+const color C_UP   = #1f9d6b
+const color C_DN   = #d1495b
+const color C_GOLD = #c9a24b
+const color C_NAVY = #0f1b33
+const color C_GREY = #8a93a6
+const color C_TXT  = #f4efe2
+const color P_UP   = #4fd1a0
+const color P_DN   = #ff8a95
+
+bool okTf = timeframe.in_seconds() <= timeframe.in_seconds("D")
+
+// Runs on weekly bars. Returns values of the last finished week.
+f_weekly() =>
+    float ma = ta.sma(close, 30)
+    float slope = 100 * (ma / ma[4] - 1)
+    var int lastTrend = 0
+    int st = 0
+    if close > ma and slope > slopeMin
+        lastTrend := 2
+        st := 2
+    else if close < ma and slope < -slopeMin
+        lastTrend := 4
+        st := 4
+    else
+        st := lastTrend == 2 ? 3 : lastTrend == 4 ? 1 : 0
+    [st[1], ma[1], slope[1]]
+
+[stage, ma30, slope30] = request.security(syminfo.tickerid, okTf ? "W" : timeframe.period, f_weekly(), lookahead = barmerge.lookahead_on)
+
+// Runs on daily bars. On intraday charts the last finished day is used.
+f_daily() =>
+    int o = timeframe.in_seconds(timeframe.main_period) >= timeframe.in_seconds("D") ? 0 : 1
+    float m50  = ta.sma(close, 50)
+    float m150 = ta.sma(close, 150)
+    float m200 = ta.sma(close, 200)
+    float lo = ta.lowest(low, 252)
+    float hi = ta.highest(high, 252)
+    float perf = 0.4 * (close / close[63] - 1) + 0.3 * (close / close[126] - 1) + 0.3 * (close / close[252] - 1)
+    [close[o], m50[o], m150[o], m200[o], m200[o + 21], lo[o], hi[o], perf[o]]
+
+f_perf() =>
+    int o = timeframe.in_seconds(timeframe.main_period) >= timeframe.in_seconds("D") ? 0 : 1
+    float perf = 0.4 * (close / close[63] - 1) + 0.3 * (close / close[126] - 1) + 0.3 * (close / close[252] - 1)
+    perf[o]
+
+string dTf = okTf ? "D" : timeframe.period
+[dc, m50, m150, m200, m200ago, lo52, hi52, perfS] = request.security(syminfo.tickerid, dTf, f_daily(), lookahead = barmerge.lookahead_on)
+float perfB = request.security(bench, dTf, f_perf(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+
+bool t1 = dc > m150 and dc > m200
+bool t2 = m150 > m200
+bool t3 = m200 > m200ago
+bool t4 = m50 > m150 and m50 > m200
+bool t5 = dc > m50
+bool t6 = dc >= lo52 * 1.30
+bool t7 = dc >= hi52 * 0.75
+bool t8 = perfS > perfB
+int passed = (t1 ? 1 : 0) + (t2 ? 1 : 0) + (t3 ? 1 : 0) + (t4 ? 1 : 0) + (t5 ? 1 : 0) + (t6 ? 1 : 0) + (t7 ? 1 : 0) + (t8 ? 1 : 0)
+bool enough = not na(m200ago) and not na(perfS)
+
+color stCol = stage == 2 ? C_UP : stage == 4 ? C_DN : stage == 0 ? C_GREY : C_GOLD
+plot(okTf ? ma30 : na, "30-week average", stCol, 3)
+bgcolor(okTf and showBg and full and stage != 0 ? color.new(stCol, 90) : na, title = "Stage colour")
+
+bool changed = okTf and stage != stage[1] and stage != 0 and barstate.isconfirmed
+if changed and (full or stage == 2 or stage == 4)
+    label.new(bar_index, high, (full ? "Stage " : "") + str.tostring(stage), style = label.style_label_down, color = color.new(stCol, full ? 0 : 100), textcolor = full ? color.white : stCol, size = size.small)
+
+f_name(int s) => s == 1 ? "Stage 1, basing" : s == 2 ? "Stage 2, advancing" : s == 3 ? "Stage 3, topping" : s == 4 ? "Stage 4, declining" : "Not enough history"
+var table tb = table.new(position.top_right, 2, 11, bgcolor = color.new(C_NAVY, 8))
+f_cell(int r, string a, string b, color c) =>
+    tb.cell(0, r, a, text_color = C_TXT, text_halign = text.align_left, text_size = size.small)
+    tb.cell(1, r, b, text_color = c, text_halign = text.align_right, text_size = size.small)
+f_test(int r, string a, bool ok) =>
+    f_cell(r, a, enough ? (ok ? "Pass" : "Fail") : "-", enough ? (ok ? P_UP : P_DN) : C_GREY)
+
+if barstate.islast and showTbl
+    if not okTf
+        f_cell(0, "ChartLegends Stages", "Use a daily chart or lower", C_GOLD)
+    else if not full
+        string miss = not t1 ? "price above long averages" : not t2 ? "150-day above 200-day" : not t3 ? "200-day rising" : not t4 ? "50-day on top" : not t5 ? "price above 50-day" : not t6 ? "30% above the low" : not t7 ? "near the high" : not t8 ? "beating the benchmark" : "nothing"
+        f_cell(0, "ChartLegends Stages", f_name(stage), stage == 2 ? P_UP : stage == 4 ? P_DN : C_GOLD)
+        f_cell(1, "Uptrend tests", enough ? str.tostring(passed) + " of 8" : "Needs a year of data", not enough ? C_GREY : passed == 8 ? P_UP : passed >= 6 ? C_GOLD : P_DN)
+        f_cell(2, "First one missing", enough ? miss : "-", C_TXT)
+    else
+        f_cell(0, "ChartLegends Stages", f_name(stage), stCol)
+        f_test(1, "Above 150 and 200-day averages", t1)
+        f_test(2, "150-day above 200-day", t2)
+        f_test(3, "200-day rising for a month", t3)
+        f_test(4, "50-day above 150 and 200-day", t4)
+        f_test(5, "Price above 50-day", t5)
+        f_test(6, "30% or more above 52-week low", t6)
+        f_test(7, "Within 25% of 52-week high", t7)
+        f_test(8, "Stronger than benchmark", t8)
+        f_cell(9, "Tests passed", enough ? str.tostring(passed) + " of 8" : "Needs a year of data", not enough ? C_GREY : passed == 8 ? P_UP : passed >= 6 ? C_GOLD : P_DN)
+
+plot(enough ? passed : na, "Tests passed", display = display.data_window)
+plot(stage, "Stage", display = display.data_window)
+alertcondition(changed and stage == 2, "Entered Stage 2", "{{ticker}} entered Stage 2")
+alertcondition(changed and stage == 4, "Entered Stage 4", "{{ticker}} entered Stage 4")
+alertcondition(enough and passed == 8 and passed[1] < 8, "All 8 tests passed", "{{ticker}} passes all 8 uptrend tests")
+
+// ---------- Watchlist scanner: the same stage and tests on ten more symbols, strongest first ----------
+f_scan() =>
+    [c, a50, a150, a200, a200ago, lo, hi, perf] = f_daily()
+    int n = (c > a150 and c > a200 ? 1 : 0) + (a150 > a200 ? 1 : 0) + (a200 > a200ago ? 1 : 0) + (a50 > a150 and a50 > a200 ? 1 : 0) + (c > a50 ? 1 : 0) + (c >= lo * 1.30 ? 1 : 0) + (c >= hi * 0.75 ? 1 : 0)
+    [na(a200ago) ? na : n, perf, 100 * (c / hi - 1)]
+f_stageOnly() =>
+    [a, b, c] = f_weekly()
+    a
+
+type Row
+    string sym
+    int    stage
+    int    tests
+    float  edge
+    float  offHigh
+var array<Row> rows = array.new<Row>()
+f_addRow(string s, int st, int n, float perf, float off) =>
+    if not na(n) and not na(perf)
+        rows.push(Row.new(syminfo.ticker(s), nz(st), n + (perf > perfB ? 1 : 0), 100 * (perf - perfB), off))
+    rows.size()
+if barstate.islast
+    rows.clear()
+
+[n0, p0, h0] = request.security(showWl ? w0 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s0 = request.security(showWl ? w0 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w0, s0, n0, p0, h0)
+[n1, p1, h1] = request.security(showWl ? w1 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s1 = request.security(showWl ? w1 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w1, s1, n1, p1, h1)
+[n2, p2, h2] = request.security(showWl ? w2 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s2 = request.security(showWl ? w2 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w2, s2, n2, p2, h2)
+[n3, p3, h3] = request.security(showWl ? w3 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s3 = request.security(showWl ? w3 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w3, s3, n3, p3, h3)
+[n4, p4, h4] = request.security(showWl ? w4 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s4 = request.security(showWl ? w4 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w4, s4, n4, p4, h4)
+[n5, p5, h5] = request.security(showWl ? w5 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s5 = request.security(showWl ? w5 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w5, s5, n5, p5, h5)
+[n6, p6, h6] = request.security(showWl ? w6 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s6 = request.security(showWl ? w6 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w6, s6, n6, p6, h6)
+[n7, p7, h7] = request.security(showWl ? w7 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s7 = request.security(showWl ? w7 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w7, s7, n7, p7, h7)
+[n8, p8, h8] = request.security(showWl ? w8 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s8 = request.security(showWl ? w8 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w8, s8, n8, p8, h8)
+[n9, p9, h9] = request.security(showWl ? w9 : syminfo.tickerid, dTf, f_scan(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+int s9 = request.security(showWl ? w9 : syminfo.tickerid, okTf ? "W" : timeframe.period, f_stageOnly(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+if barstate.islast and showWl
+    f_addRow(w9, s9, n9, p9, h9)
+
+var table wl = table.new(position.bottom_right, 5, 12, bgcolor = color.new(C_NAVY, 8))
+f_w(int c, int r, string t, color col) =>
+    wl.cell(c, r, t, text_color = col, text_halign = c == 0 ? text.align_left : text.align_right, text_size = size.small)
+if barstate.islast and showWl and okTf
+    wl.clear(0, 0, 4, 11)
+    f_w(0, 0, "Watchlist", C_GOLD)
+    f_w(1, 0, "Stage", C_GREY)
+    f_w(2, 0, "Tests", C_GREY)
+    f_w(3, 0, "vs benchmark", C_GREY)
+    f_w(4, 0, "From 52w high", C_GREY)
+    int r = 1
+    while rows.size() > 0
+        int best = 0
+        for i = 0 to rows.size() - 1
+            if rows.get(i).edge > rows.get(best).edge
+                best := i
+        Row x = rows.remove(best)
+        f_w(0, r, x.sym, C_TXT)
+        f_w(1, r, x.stage == 0 ? "-" : str.tostring(x.stage), x.stage == 2 ? P_UP : x.stage == 4 ? P_DN : C_GOLD)
+        f_w(2, r, str.tostring(x.tests) + " of 8", x.tests == 8 ? P_UP : x.tests >= 6 ? C_GOLD : P_DN)
+        f_w(3, r, str.tostring(x.edge, "+0;-0") + " pts", x.edge > 0 ? P_UP : P_DN)
+        f_w(4, r, str.tostring(x.offHigh, "0") + "%", C_TXT)
+        r += 1

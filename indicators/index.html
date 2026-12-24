@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free TradingView Indicators · ChartLegends</title>
+<meta name="description" content="Five free TradingView indicators from ChartLegends: trend, support and resistance, intraday signals, stock stages, breakout boxes and scored order blocks. Copy the code, paste it into TradingView and add it to your chart.">
+<link rel="canonical" href="https://thechartlegends.com/indicators/">
+<meta property="og:title" content="Five free TradingView indicators by ChartLegends">
+<meta property="og:description" content="Clean charts, and every indicator shows its own track record. Copy, paste, add to chart.">
+<meta property="og:url" content="https://thechartlegends.com/indicators/">
+<meta property="og:image" content="https://thechartlegends.com/indicators/img/stages.jpg">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080f;--panel:#0c1628;--gold:#D4A72C;--gold2:#f0c75a;--green:#1FA971;--red:#E0473E;--paper:#F7F5F0;--mute:#9aa8bd;--line:#1c2b45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(42px,7vw,88px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,44px)}
+h1 em{font-style:italic;font-weight:600;color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,100px)}
+.lede{font-size:clamp(18px,1.7vw,21px);color:#c6d1e0;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a0f1a}
+.ghost{border-color:#33476a;background:rgba(255,255,255,.03)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header{position:sticky;top:0;z-index:5;background:rgba(5,8,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lora,Georgia,serif;font-weight:700;font-size:21px}
+.brand img{width:34px;height:34px;border-radius:50%}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:#b8c4d6}.links a[aria-current]{color:var(--gold2)}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
+.hero{background:radial-gradient(80% 90% at 80% 30%,#123058,var(--bg) 70%)}
+footer{border-top:1px solid var(--line);padding-block:40px;font-size:14px;color:var(--mute)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{max-width:100%;height:auto;display:block}
+h3{font-family:Lora,Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 .4em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero h1{font-size:clamp(40px,6.4vw,78px)}
+.pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:44px}
+.pick a{background:var(--panel);padding:20px;text-decoration:none;transition:background .2s}
+.pick a:hover{background:#122039}
+.pick b{display:block;font-family:Lora,Georgia,serif;font-size:22px;color:var(--gold2)}
+.pick span{font-size:15px;color:#c6d1e0;line-height:1.45;display:block}
+@media(max-width:860px){.pick{grid-template-columns:1fr}.pick a{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline;padding:14px 18px}}
+.ind{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,60px);border-top:1px solid var(--line)}
+.ind h3{font-size:clamp(30px,3.6vw,42px);margin-bottom:.25em}
+.ind .what{font-size:18px;color:var(--paper);margin:0 0 14px}
+.ind ul{margin:0 0 16px;padding-left:20px;color:#c6d1e0}.ind li{margin-bottom:6px}
+.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.use{font-size:15px;color:var(--mute);margin:0 0 16px}.use b{color:var(--paper);font-weight:600}
+.next{margin:12px 0 0;font-size:15px;color:#8fe0ba;min-height:1.6em}
+.next a{color:var(--gold2)}
+.code{margin-top:10px;font-size:15px;color:var(--mute)}
+.code summary{cursor:pointer;padding:6px 0;width:max-content;max-width:100%}
+.code pre{margin:8px 0 0;max-height:320px;overflow:auto;background:#070c17;border:1px solid var(--line);border-radius:12px;padding:14px;font:12.5px/1.55 ui-monospace,Consolas,monospace;color:#c6d1e0;tab-size:4}
+@media(max-width:860px){.ind{grid-template-columns:1fr}.ind .shot{order:-1}}
+.how{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+.meta a{color:inherit}
+.how h3 span{color:var(--gold);margin-right:.35em}
+.how p{color:#c6d1e0;margin:0 0 14px}
+.how a.link{color:var(--gold2)}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.mock{display:grid;place-items:center;aspect-ratio:735/458;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+kbd{font:600 14px Inter,sans-serif;border:1px solid #33476a;border-radius:6px;padding:2px 7px;background:#0c1628;white-space:nowrap}
+.phone{display:none;margin:28px 0 0;padding:18px 20px;border:1px solid #5a4a1c;border-radius:16px;background:#171407;color:#eadfbd}
+.phone p{margin:0 0 12px}
+@media(max-width:860px){.phone{display:block}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:32px 0 28px}
+.facts b{display:block;font-family:Lora,Georgia,serif;font-size:clamp(30px,4vw,46px);line-height:1.1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.facts p{margin:8px 0 0;color:#c6d1e0}
+@media(max-width:760px){.facts{grid-template-columns:1fr}}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.offers>div{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+.offers p{color:#c6d1e0}
+@media(max-width:760px){.offers{grid-template-columns:1fr}}
+.qa details{border-top:1px solid var(--line);padding:16px 0}.qa summary{cursor:pointer;font-weight:600;font-size:18px}.qa p{color:#c6d1e0;margin:10px 0 0;max-width:70ch}
+.meta{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34">ChartLegends</a>
+      <div class="links">
+        <a href="/#books">Books</a>
+        <a href="/indicators/" aria-current="page">Indicators</a>
+        <a href="/#free-guide">Free guide</a>
+        <a href="/#challenge">Challenge</a>
+        <a href="/league/">Debate League</a>
+      </div>
+      <a class="btn gold" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band hero">
+  <div class="wrap">
+    <h1>Five free indicators. <em>One clean chart.</em></h1>
+    <p class="lede">Made by ChartLegends for TradingView. They draw only what matters now, and they show you how often they were right. Copy one, paste it into TradingView and it's on your chart.</p>
+    <div class="row">
+      <a class="btn gold" href="#all">Pick an indicator</a>
+      <a class="btn ghost" href="#how">How to add one</a>
+    </div>
+    <div class="phone">
+      <p><b>On a phone?</b> Adding an indicator needs TradingView in a computer's browser. Send this page to yourself and open it there.</p>
+      <a class="btn ghost" id="send" href="mailto:?subject=ChartLegends%20indicators&amp;body=Open%20this%20on%20a%20computer%3A%20https%3A%2F%2Fthechartlegends.com%2Findicators%2F">Send me the link</a>
+    </div>
+    <div class="pick"><a href="#one"><b>One</b><span>Trend, levels and intraday signals</span></a><a href="#memory"><b>Memory</b><span>Support and resistance with a record</span></a><a href="#stages"><b>Stages</b><span>Is this stock going up or down?</span></a><a href="#boxes"><b>Boxes</b><span>Breakouts, a stop and a share count</span></a><a href="#structure"><b>Structure</b><span>Order blocks, gaps and sweeps, scored</span></a></div>
+  </div>
+</section>
+
+<section class="band" id="all" style="padding-block:0">
+  <div class="wrap">
+    <article class="ind" id="one">
+      <div>
+        <h3>One</h3>
+        <p class="what">The big picture and your buy and sell signals, on one chart.</p>
+        <ul><li>A coloured band that shows if the trend is up, down or flat</li><li>The nearest support and resistance, from past swings</li><li>Buy and sell arrows for two well-known intraday setups, with a running score of how past ones did</li></ul>
+        <p class="use"><b>Use it on:</b> Any chart. Arrows appear on charts of 15 minutes or less.</p>
+        <button class="btn gold" type="button" data-copy="one">Copy the One code</button>
+        <p class="next" id="next-one" role="status"></p>
+        <details class="code"><summary>See the code</summary><pre id="code-one" tabindex="0"><a href="code/chartlegends-one.txt">Open the One code as a text file</a></pre></details>
+      </div>
+      <a class="shot" href="img/one.jpg" title="Open the picture full size"><img src="img/one.jpg" width="1100" height="693" alt="ChartLegends One on a 5-minute Apple chart: a trend band, one sell arrow, support and resistance lines and a small panel" loading="lazy"></a>
+    </article>
+    <article class="ind" id="memory">
+      <div>
+        <h3>Memory</h3>
+        <p class="what">Reads the chart's history and marks the levels price has respected before.</p>
+        <ul><li>Draws the closest support and resistance zones</li><li>Shows how often each one held, such as "held 2 of 2"</li><li>Compares all levels with plain chance, so you know how much to trust them</li></ul>
+        <p class="use"><b>Use it on:</b> Any chart. A daily chart is the easiest place to start.</p>
+        <button class="btn gold" type="button" data-copy="memory">Copy the Memory code</button>
+        <p class="next" id="next-memory" role="status"></p>
+        <details class="code"><summary>See the code</summary><pre id="code-memory" tabindex="0"><a href="code/chartlegends-memory.txt">Open the Memory code as a text file</a></pre></details>
+      </div>
+      <a class="shot" href="img/memory.jpg" title="Open the picture full size"><img src="img/memory.jpg" width="800" height="504" alt="ChartLegends Memory on a daily Apple chart: a green support zone at 325.57 marked held 2 of 2" loading="lazy"></a>
+    </article>
+    <article class="ind" id="stages">
+      <div>
+        <h3>Stages</h3>
+        <p class="what">Tells you which of four stages a stock is in: basing, advancing, topping or declining.</p>
+        <ul><li>One line that turns green, gold or red as the stage changes</li><li>Eight uptrend tests, scored for you</li><li>An optional scanner that ranks 10 stocks you choose. Turn it on in the settings</li></ul>
+        <p class="use"><b>Use it on:</b> A daily chart.</p>
+        <button class="btn gold" type="button" data-copy="stages">Copy the Stages code</button>
+        <p class="next" id="next-stages" role="status"></p>
+        <details class="code"><summary>See the code</summary><pre id="code-stages" tabindex="0"><a href="code/chartlegends-stages.txt">Open the Stages code as a text file</a></pre></details>
+      </div>
+      <a class="shot" href="img/stages.jpg" title="Open the picture full size"><img src="img/stages.jpg" width="1100" height="693" alt="ChartLegends Stages on a daily Apple chart: a line coloured by stage, and a table ranking a watchlist" loading="lazy"></a>
+    </article>
+    <article class="ind" id="boxes">
+      <div>
+        <h3>Boxes</h3>
+        <p class="what">Draws a box when a stock rests after a new high, then watches for the breakout.</p>
+        <ul><li>The price that would break the box, before it happens</li><li>A stop that only ever moves up</li><li>How many shares fit your account and your risk</li></ul>
+        <p class="use"><b>Use it on:</b> A daily chart. Set your own account size first.</p>
+        <button class="btn gold" type="button" data-copy="boxes">Copy the Boxes code</button>
+        <p class="next" id="next-boxes" role="status"></p>
+        <details class="code"><summary>See the code</summary><pre id="code-boxes" tabindex="0"><a href="code/chartlegends-boxes.txt">Open the Boxes code as a text file</a></pre></details>
+      </div>
+      <a class="shot" href="img/boxes.jpg" title="Open the picture full size"><img src="img/boxes.jpg" width="800" height="504" alt="ChartLegends Boxes on a daily Apple chart: gold boxes around the pauses after new highs" loading="lazy"></a>
+    </article>
+    <article class="ind" id="structure">
+      <div>
+        <h3>Structure</h3>
+        <p class="what">For traders who already use order blocks, gaps and sweeps, and want to know if they work.</p>
+        <ul><li>Marks breaks, turns, order blocks, gaps and sweeps</li><li>Scores each one on your chart against a coin flip</li><li>Tells you plainly when none of them beats it</li></ul>
+        <p class="use"><b>Use it on:</b> Any chart. Best once you know the basics.</p>
+        <button class="btn gold" type="button" data-copy="structure">Copy the Structure code</button>
+        <p class="next" id="next-structure" role="status"></p>
+        <details class="code"><summary>See the code</summary><pre id="code-structure" tabindex="0"><a href="code/chartlegends-structure.txt">Open the Structure code as a text file</a></pre></details>
+      </div>
+      <a class="shot" href="img/structure.jpg" title="Open the picture full size"><img src="img/structure.jpg" width="800" height="504" alt="ChartLegends Structure on a 5-minute Apple chart: a gap, an order block, and a panel saying none of 6 patterns beats a coin flip" loading="lazy"></a>
+    </article>
+    <p class="meta">Charts by TradingView. Each picture shows one past chart, not a result to expect. Click a picture to see it full size.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How to add one to TradingView</h2>
+    <p class="lede">It takes about two minutes on a computer. A free TradingView account is enough.</p>
+    <ol class="how">
+      <li><h3><span>1</span>Copy the code</h3><p>Click the gold button beside the indicator you want. The whole code is copied for you.</p><div class="mock" aria-hidden="true"><span class="btn gold">Copy the Memory code</span></div></li>
+      <li><h3><span>2</span>Open the Pine Editor</h3><p>Open a <a class="link" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">TradingView chart</a> and sign in. Click the dotted button at the bottom right, then <b>Pine Editor</b>.</p><img class="shot" src="img/open-editor.jpg" width="1470" height="916" alt="TradingView's menu with the dotted button and Pine Editor circled in red" loading="lazy"></li>
+      <li><h3><span>3</span>Replace the sample code</h3><p>Click inside the code. Press <kbd>Ctrl + A</kbd> to select it all, then <kbd>Ctrl + V</kbd> to paste ours over it. On a Mac, use <kbd>Cmd</kbd>.</p><img class="shot" src="img/select-all.jpg" width="1470" height="916" alt="The Pine Editor with all of the sample code selected" loading="lazy"></li>
+      <li><h3><span>4</span>Click Add to chart</h3><p>It's the play button above the code. The indicator appears on your chart. Then click <b>Save</b> at the top right of the chart, so it's there next time.</p><img class="shot" src="img/add-to-chart.jpg" width="1470" height="916" alt="The Pine Editor with the ChartLegends Memory code pasted in and the Add to chart button circled in red" loading="lazy"></li>
+      <li><h3><span>+</span>Want a second one?</h3><p>Click the script's name, then <b>Create new</b> and <b>Indicator</b>. Paste the next code there. The free plan allows two indicators on a chart.</p><img class="shot" src="img/new-script.jpg" width="1470" height="916" alt="The script menu with Create new and Indicator circled in red" loading="lazy"></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band hero" id="tests">
+  <div class="wrap">
+    <h2>We tested them, and here's the truth</h2>
+    <p class="lede">Many indicators promise winning signals. We counted ours on past charts of large US stocks. They help you read a chart and stay organised. They don't predict the next move.</p>
+    <div class="facts">
+      <div><b>48% to 51%</b><p>How often six popular patterns were right in 93,916 tests. A coin flip gets 50%.</p></div>
+      <div><b>About zero</b><p>The average result of One's intraday signals after costs, over 2,776 past signals.</p></div>
+      <div><b>1 of 24</b><p>Stocks where trading Boxes breakouts beat simply holding the stock for the last 10 years.</p></div>
+    </div>
+    <p class="meta">Our own tests, December 2026, on well-known US stocks and funds. Past results do not predict future results.</p>
+  </div>
+</section>
+
+<section class="band" id="learn">
+  <div class="wrap">
+    <h2>Learn to read what they show you</h2>
+    <div class="offers">
+      <div><h3>The free 2027 Chart Challenge</h3><p>Seven short emails, one chart skill a day. A good place to start if support, resistance and trend are new to you.</p><a class="btn gold" href="https://challenge.thechartlegends.com/?utm_source=website&amp;utm_medium=indicators">Join the challenge free</a></div>
+      <div><h3>The Legends' Playbook</h3><p>Our $29 ebook covers 30 chart patterns and the published methods behind Stages and Boxes, and ends with a plan you write yourself.</p><a class="btn ghost" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a><p class="meta" data-promo style="margin:14px 0 0">Code CHALLENGE27 takes 20% off until Jan 10, 2027.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="help">
+  <div class="wrap qa">
+    <h2>If something goes wrong</h2>
+    <details><summary>TradingView says I've reached my indicator limit</summary><p>The free plan allows two indicators on a chart. Volume counts as one if it's showing. Remove one and try again.</p></details>
+    <details><summary>TradingView won't let me save another script</summary><p>The free plan saves one script. You don't need to save the script itself: save the chart instead, and the indicators on it stay.</p></details>
+    <details><summary>I see a red error after pasting</summary><p>Some of the sample code is probably still there. Click inside the code, press Ctrl + A, press Delete, then copy from this page again and paste.</p></details>
+    <details><summary>I see no buy or sell arrows</summary><p>Arrows come only from One, and only on charts of 15 minutes or less. Some days have none.</p></details>
+    <details><summary>I want to see more on the chart</summary><p>Point at the indicator's name on your chart, click the settings icon and change View from Clean to Full.</p></details>
+    <details><summary>Does it work on crypto or forex?</summary><p>We've tested on US stocks and funds. It may load on other markets, but we haven't checked the results there.</p></details>
+    <p class="meta" style="margin-top:24px">Still stuck? Email <a href="mailto:hello@thechartlegends.com">hello@thechartlegends.com</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">ChartLegends</a> · <a href="mailto:hello@thechartlegends.com">hello@thechartlegends.com</a></p>
+    <p>Educational content only. Not financial advice. Trading and investing involve risk, including the loss of your capital. ChartLegends is not affiliated with TradingView, or with the traders whose published methods inspired Stages and Boxes.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $$ = s => [...document.querySelectorAll(s)];
+
+  // Same offer-code rule as the homepage: runs until the end of Jan 10, 2027 (US Eastern)
+  const promoOn = new Date() < new Date('2027-01-11T05:00:00Z');
+  $$('[data-buy]').forEach(a => { a.href = 'https://chartlegends.gumroad.com/l/playbook' + (promoOn ? '?code=CHALLENGE27' : ''); });
+  if (!promoOn) $$('[data-promo]').forEach(e => e.remove());
+
+  // The code loads with the page, because Safari only allows copying straight after a click
+  const code = {};
+  const buttons = $$('[data-copy]');
+  const load = async k => {
+    const r = await fetch(`code/chartlegends-${k}.txt`);
+    if (!r.ok) throw new Error(r.status);
+    code[k] = await r.text();
+    document.getElementById('code-' + k).textContent = code[k];
+  };
+  buttons.forEach(b => load(b.dataset.copy).catch(() => {}));
+
+  const oldCopy = text => {
+    const t = document.createElement('textarea');
+    t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(t); t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    return ok;
+  };
+  buttons.forEach(b => {
+    const k = b.dataset.copy, label = b.textContent, next = document.getElementById('next-' + k);
+    let timer;
+    b.addEventListener('click', async () => {
+      let ok = false;
+      try {
+        if (!code[k]) await load(k);
+        try { await navigator.clipboard.writeText(code[k]); ok = true; } catch { ok = oldCopy(code[k]); }
+      } catch {}
+      if (ok) {
+        b.textContent = 'Copied';
+        next.innerHTML = 'Now <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">open TradingView</a> and paste it. <a href="#how">See the steps</a>.';
+        clearTimeout(timer);
+        timer = setTimeout(() => { b.textContent = label; }, 4000);
+      } else {
+        next.innerHTML = `Your browser blocked the copy. <a href="code/chartlegends-${k}.txt" target="_blank" rel="noopener">Open the code</a>, select it all and copy it.`;
+      }
+    });
+  });
+
+  const send = document.getElementById('send');
+  if (navigator.share) send.addEventListener('click', e => {
+    e.preventDefault();
+    navigator.share({title: 'ChartLegends indicators', url: 'https://thechartlegends.com/indicators/'}).catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

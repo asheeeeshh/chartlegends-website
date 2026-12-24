@@ -62,7 +62,7 @@ nav{display:flex;align-items:center;gap:20px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lora,Georgia,serif;font-weight:700;font-size:21px}
 .brand img{width:34px;height:34px;border-radius:50%}
 .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
-.links a{text-decoration:none;color:#b8c4d6}
+.links a{text-decoration:none;color:#b8c4d6;white-space:nowrap}
 .links a:hover{color:var(--paper)}
 nav .btn{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
 @media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
@@ -209,9 +209,8 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
       <a class="brand" href="#top"><img src="img/logo.png" alt="" width="34" height="34">ChartLegends</a>
       <div class="links">
         <a href="#books">Books</a>
+        <a href="/indicators/">Indicators</a>
         <a href="#free-guide">Free guide</a>
-        <a href="#inside">Inside the book</a>
-        <a href="#legends">The legends</a>
         <a href="#challenge">Challenge</a>
         <a href="/league/">Debate League</a>
         <a href="#faq">FAQ</a>
@@ -347,6 +346,22 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
   </div>
 </section>
 
+<section class="band" id="indicators">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">Five free TradingView <em>indicators</em></h2>
+      <p class="lede rv d1">Trend, support and resistance, intraday signals, stock stages and breakouts, on a chart that stays clean.</p>
+      <ul class="ticks rv d2">
+        <li><b>Free to use</b> with a free TradingView account</li>
+        <li><b>Each one is for a different job,</b> from your first chart to order blocks</li>
+        <li><b>Honest scores:</b> they show how often they were right</li>
+      </ul>
+      <a class="btn gold rv d3" href="/indicators/">Get the indicators</a>
+    </div>
+    <a class="rv" href="/indicators/" aria-label="See the indicators"><img src="indicators/img/stages.jpg" width="1100" height="693" alt="The ChartLegends Stages indicator on a daily Apple chart in TradingView" loading="lazy" style="border-radius:14px"></a>
+  </div>
+</section>
+
 <section class="band" id="inside">
   <div class="wrap">
     <h2 class="rv">What's inside The Legends' Playbook</h2>
@@ -421,7 +436,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
       <p>Email: <a href="mailto:hello@thechartlegends.com">hello@thechartlegends.com</a></p>
     </div>
     <div>
-      <div class="fl"><a href="#books">Books</a><a href="#free-guide">Free guide</a><a href="#challenge">Challenge</a><a href="/league/">Debate League</a><a href="#faq">FAQ</a><a href="https://chartlegends.gumroad.com/">Store</a></div>
+      <div class="fl"><a href="#books">Books</a><a href="/indicators/">Indicators</a><a href="#free-guide">Free guide</a><a href="#challenge">Challenge</a><a href="/league/">Debate League</a><a href="#faq">FAQ</a><a href="https://chartlegends.gumroad.com/">Store</a></div>
       <p>Educational content only. Not financial advice. Trading and investing involve risk, including the loss of your capital. Past performance of any trader or method does not guarantee future results. ChartLegends makes no income claims.</p>
       <p>© <span id="yr">2026</span> ChartLegends. Payments and downloads are handled by Gumroad and Amazon.</p>
     </div>
