@@ -1,0 +1,196 @@
+//@version=6
+// ChartLegends Boxes: breakout boxes after Nicolas Darvas's published method, with a stop that only
+// moves up and a position size worked out from your own risk.
+// Not affiliated with or endorsed by the Darvas estate. Education only.
+indicator("ChartLegends Boxes - Breakouts, Rising Stop and Position Size", "CL Boxes", overlay = true, behind_chart = false, max_boxes_count = 200, max_labels_count = 300, max_lines_count = 100)
+
+int   hiLen   = input.int(252, "New high over how many bars", minval = 10, tooltip = "252 daily bars is about one year.")
+int   confirm = input.int(3, "Bars that confirm a box edge", minval = 2, maxval = 10)
+float volMult = input.float(1.5, "Breakout volume, times the 50-bar average", minval = 0, step = 0.1, tooltip = "0 turns the filter off.")
+float account = input.float(10000, "Account size", minval = 1)
+float riskPct = input.float(1.0, "Risk per trade, %", minval = 0.1, maxval = 5, step = 0.1)
+int   years   = input.int(10, "Compare with holding over the last years", minval = 1, maxval = 50)
+float costPct = input.float(0.05, "Cost per round trip, %", minval = 0, step = 0.01)
+string view    = input.string("Clean", "View", ["Clean", "Full"], tooltip = "Clean keeps the chart almost empty and shows only what matters now. Full shows the history and every number.")
+bool   full    = view == "Full"
+bool  showTbl = input.bool(true, "Show panel")
+
+const color C_UP   = #1f9d6b
+const color C_DN   = #d1495b
+const color C_GOLD = #c9a24b
+const color C_NAVY = #0f1b33
+const color C_GREY = #8a93a6
+const color C_TXT  = #f4efe2
+const color P_UP   = #4fd1a0
+const color P_DN   = #ff8a95
+
+float hiN    = ta.highest(high, hiLen)
+float loC    = ta.lowest(low, confirm + 1)
+float avgVol = ta.sma(volume, 50)[1]
+bool  volOk  = volMult == 0 or na(avgVol) or avgVol == 0 or volume >= avgVol * volMult
+bool  ready  = bar_index >= hiLen
+
+// 0 waiting for a new high, 1 confirming the top, 2 confirming the bottom, 3 box complete
+var int   st    = 0
+var float top   = na
+var float bot   = na
+var int   cnt   = 0
+var int   topB  = na
+var box   bx    = na
+var array<box> bxs = array.new<box>()
+
+var bool  inPos = false
+var float entry = na
+var float risk0 = na
+var float stopP = na
+var int   trades = 0
+var int   wins   = 0
+var float sumR   = 0.0
+var float sumR2  = 0.0
+// Growth of 1.00 put into every breakout of the last years, next to 1.00 simply held over the same time.
+var bool  counted = false
+var float grow   = 1.0
+var float firstPx = na
+var float peakS  = 1.0
+var float peakH  = 0.0
+var float ddS    = 0.0
+var float ddH    = 0.0
+var int   barsIn = 0
+var int   barsAll = 0
+
+bool buySig  = false
+bool exitSig = false
+bool newBox  = false
+
+bool inYears = last_bar_time - time <= years * 365.25 * 86400000
+if barstate.isconfirmed and ready
+    if inYears
+        if na(firstPx)
+            firstPx := close
+        barsAll += 1
+        barsIn  += inPos and counted ? 1 : 0
+    // The stop that was in place before this bar is checked first.
+    if inPos and low <= stopP
+        float px = math.min(open, stopP)
+        float r = (px - entry) / risk0 - entry * costPct / 100 / risk0
+        trades += 1
+        sumR += r
+        sumR2 += r * r
+        if counted
+            grow *= px / entry - costPct / 100
+        if r > 0
+            wins += 1
+        inPos := false
+        exitSig := true
+        label.new(bar_index, high, (full ? "EXIT " : "") + str.tostring(r, "+0.0;-0.0") + "R", yloc = yloc.abovebar, style = label.style_label_down, color = color.new(C_GREY, full ? 0 : 100), textcolor = full ? color.white : C_GREY, size = size.small)
+
+    if st == 3
+        if close > top
+            if not inPos and not exitSig and volOk
+                inPos := true
+                entry := close
+                counted := inYears
+                stopP := bot - syminfo.mintick
+                risk0 := entry - stopP
+                buySig := true
+                label.new(bar_index, low, full ? "BUY" : "", yloc = yloc.belowbar, style = full ? label.style_label_up : label.style_triangleup, color = C_UP, textcolor = color.white, size = full ? size.small : size.tiny, tooltip = "Breakout above " + str.tostring(top, format.mintick) + "\nStop " + str.tostring(stopP, format.mintick))
+            st := 1
+            top := high
+            topB := bar_index
+            cnt := 0
+        else if close < bot
+            st := 0
+        else
+            bx.set_right(bar_index)
+    else if st == 2
+        if high > top
+            st := 1
+            top := high
+            topB := bar_index
+            cnt := 0
+        else if low < bot
+            bot := low
+            cnt := 0
+        else
+            cnt += 1
+            if cnt >= confirm
+                st := 3
+                newBox := true
+                bx := box.new(topB, top, bar_index, bot, border_color = C_GOLD, bgcolor = color.new(C_GOLD, 88))
+                bxs.push(bx)
+                if not full and bxs.size() > 3
+                    bxs.shift().delete()
+                if inPos and bot - syminfo.mintick > stopP
+                    stopP := bot - syminfo.mintick
+    else if st == 1
+        if high > top
+            top := high
+            topB := bar_index
+            cnt := 0
+        else
+            cnt += 1
+            if cnt >= confirm
+                st := 2
+                bot := loC
+                cnt := 0
+    if st == 0 and high >= hiN
+        st := 1
+        top := high
+        topB := bar_index
+        cnt := 0
+
+if barstate.isconfirmed and ready and inYears
+    float nowS = inPos and counted ? grow * close / entry : grow
+    peakS := math.max(peakS, nowS)
+    peakH := math.max(peakH, close)
+    ddS   := math.max(ddS, 1 - nowS / peakS)
+    ddH   := math.max(ddH, 1 - close / peakH)
+
+plot(inPos ? stopP : na, "Rising stop", C_DN, 2, plot.style_linebr)
+alertcondition(buySig, "Box breakout", "Box breakout on {{ticker}} at {{close}}")
+alertcondition(exitSig, "Stop hit", "Rising stop hit on {{ticker}}")
+alertcondition(newBox, "New box", "New box formed on {{ticker}}")
+
+var table tb = table.new(position.top_right, 2, 13, bgcolor = color.new(C_NAVY, 8))
+f_row(int r, string a, string b, color c) =>
+    tb.cell(0, r, a, text_color = C_TXT, text_halign = text.align_left, text_size = size.small)
+    tb.cell(1, r, b, text_color = c, text_halign = text.align_right, text_size = size.small)
+
+// Whole shares for stocks, fractions for crypto and forex.
+f_size(float q) =>
+    syminfo.type == "crypto" or syminfo.type == "forex" ? math.round(q, 4) : math.floor(q)
+
+if barstate.islast and showTbl
+    bool hasBox = st == 3
+    float plan  = hasBox ? top : na
+    float pStop = hasBox ? bot - syminfo.mintick : na
+    float qty   = hasBox ? f_size(math.min(account * riskPct / 100 / (plan - pStop), account / plan)) : na
+    float avgR  = trades > 0 ? sumR / trades : 0
+    f_row(0, "ChartLegends Boxes", not ready ? "Needs " + str.tostring(hiLen) + " bars" : inPos ? "In a trend" : hasBox ? "Box ready" : st == 0 ? "Waiting for a new high" : "Box forming", C_GOLD)
+    if not full
+        float g = inPos and counted ? grow * close / entry : grow
+        if not inPos and not hasBox
+            f_row(1, "Buy above", "no box yet", C_GREY)
+            f_row(2, "Stop, shares", "-", C_GREY)
+        else
+            f_row(1, inPos ? "Rising stop" : "Buy above", inPos ? str.tostring(stopP, format.mintick) : hasBox ? str.tostring(top, format.mintick) : "-", inPos ? P_DN : P_UP)
+            f_row(2, inPos ? "Next box top" : "Stop, shares", inPos ? (hasBox ? str.tostring(top, format.mintick) : "-") : hasBox ? str.tostring(pStop, format.mintick) + ", " + str.tostring(qty) : "-", C_TXT)
+        f_row(3, "$1 in " + str.tostring(years) + " years", ready ? str.tostring(g, "0.0") + ", holding " + str.tostring(close / firstPx, "0.0") : "-", C_TXT)
+    else
+        f_row(1, "Box top", hasBox ? str.tostring(top, format.mintick) : "-", C_TXT)
+        f_row(2, "Stop below box", hasBox ? str.tostring(pStop, format.mintick) : "-", P_DN)
+        f_row(3, "Shares for " + str.tostring(riskPct) + "% risk", hasBox ? str.tostring(qty) : "-", C_TXT)
+        f_row(4, "Rising stop now", inPos ? str.tostring(stopP, format.mintick) : "-", P_DN)
+        f_row(5, "Past breakouts here", str.tostring(trades), C_TXT)
+        f_row(6, "Won", trades > 0 ? str.tostring(100.0 * wins / trades, "#") + "%" : "-", C_TXT)
+        f_row(7, "Average result", trades > 0 ? str.tostring(avgR, "0.00") + " R" : "-", avgR > 0 ? P_UP : P_DN)
+        // The verdict asks whether the average is more than two standard errors away from zero.
+        float sd = trades > 1 ? math.sqrt(math.max(sumR2 / trades - avgR * avgR, 0) * trades / (trades - 1)) : na
+        float t  = sd > 0 ? avgR / (sd / math.sqrt(trades)) : 0
+        f_row(8, "Verdict", trades < 30 ? "Too few to judge" : t >= 2 ? "Worked here so far" : t <= -2 ? "Lost here" : "Could be luck", trades < 30 ? C_GOLD : t >= 2 ? P_UP : t <= -2 ? P_DN : C_GREY)
+        float nowG  = inPos and counted ? grow * close / entry : grow
+        float holdG = close / firstPx
+        f_row(9, "$1 became, this method", ready ? str.tostring(nowG, "0.00") : "-", nowG >= holdG ? P_UP : C_TXT)
+        f_row(10, "$1 became, just holding", ready ? str.tostring(holdG, "0.00") : "-", holdG > nowG ? P_UP : C_TXT)
+        f_row(11, "Worst fall, method / holding", ready ? str.tostring(100 * ddS, "#") + "% / " + str.tostring(100 * ddH, "#") + "%" : "-", C_TXT)
+        f_row(12, "Time in the market", barsAll > 0 ? str.tostring(100.0 * barsIn / barsAll, "#") + "%" : "-", C_GREY)

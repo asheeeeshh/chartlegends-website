@@ -1,0 +1,303 @@
+//@version=6
+// ChartLegends Structure: market structure, order blocks, fair value gaps, liquidity sweeps and RSI divergence,
+// each one scored on this chart against a coin flip.
+// The test is the same for all of them: after the pattern appears on a closed bar, does price travel one ATR in the
+// expected direction before it travels one ATR the other way? Guessing gives about 50%.
+// Bars that reach both sides are left out. Patterns are never moved or removed from the count afterwards.
+// Education only. Past results on a chart do not predict future results.
+indicator("ChartLegends Structure - Order Blocks, Gaps and Sweeps, Scored", "CL Structure", overlay = true, behind_chart = false, max_lines_count = 200, max_labels_count = 200, max_boxes_count = 60, max_bars_back = 1000)
+
+const string G_F = "Finding patterns"
+const string G_D = "Display"
+int    swingLen = input.int(5, "Swing size, bars each side", minval = 2, maxval = 50, group = G_F, tooltip = "Small finds short swings, large finds only the big ones.")
+float  gapMin   = input.float(0.25, "Smallest gap, in ATR", minval = 0, step = 0.05, group = G_F)
+string view    = input.string("Clean", "View", ["Clean", "Full"], group = G_D, tooltip = "Clean keeps the chart almost empty and shows only what matters now. Full shows the history and every number.")
+bool   full    = view == "Full"
+bool   showBrk  = input.bool(true, "Breaks and turns", group = G_D)
+bool   showOb   = input.bool(true, "Order blocks", group = G_D)
+bool   showGap  = input.bool(true, "Fair value gaps", group = G_D)
+bool   showSwp  = input.bool(true, "Liquidity sweeps", group = G_D)
+bool   showDiv  = input.bool(false, "RSI divergence", group = G_D)
+bool   showPrev = input.bool(true, "Yesterday's, last week's and last month's high and low", group = G_D)
+int    perKind  = input.int(3, "Newest zones to draw, per kind", minval = 1, maxval = 15, group = G_D)
+bool   showTbl  = input.bool(true, "Show panel", group = G_D)
+
+const color C_UP   = #1f9d6b
+const color C_DN   = #d1495b
+const color C_GOLD = #c9a24b
+const color C_NAVY = #0f1b33
+const color C_GREY = #8a93a6
+const color C_TXT  = #f4efe2
+const color P_UP   = #4fd1a0
+const color P_DN   = #ff8a95
+
+// ---------- Engine: finds every pattern on closed bars and scores what happened next ----------
+type Zone
+    float top
+    float bot
+    int   dir      // 1 buyers' zone, -1 sellers' zone
+    int   kind     // 3 order block, 4 gap
+    int   born     // bar where the zone became known
+    int   left     // bar where the zone starts
+    bool  touched
+
+type Race
+    int   kind
+    int   dir
+    float up
+    float dn
+
+// Kinds: 0 trend break, 1 trend turn, 2 sweep, 3 order block, 4 gap, 5 RSI divergence
+f_start(array<Race> races, int kind, int dir, float unit) =>
+    if unit > 0
+        races.push(Race.new(kind, dir, close + unit, close - unit))
+    races.size()
+
+f_engine() =>
+    var array<Race> races = array.new<Race>()
+    var array<Zone> zones = array.new<Zone>()
+    var array<int>  won   = array.new<int>(6, 0)
+    var array<int>  done  = array.new<int>(6, 0)
+    var float hiP = na
+    var int   hiB = na
+    var bool  hiUsed = true
+    var bool  hiSwept = true
+    var float hiRsi = na
+    var float loP = na
+    var int   loB = na
+    var bool  loUsed = true
+    var bool  loSwept = true
+    var float loRsi = na
+    var int   trend = 0
+    int   brk = 0        // 1 trend break up, 2 trend turn up, negative for down
+    float brkP = na
+    int   brkB = na
+    int   swp = 0
+    int   dvg = 0
+    float unit = ta.atr(14)
+    float rsi  = ta.rsi(close, 14)
+    float ph = ta.pivothigh(swingLen, swingLen)
+    float pl = ta.pivotlow(swingLen, swingLen)
+    if barstate.isconfirmed
+        // 1. Settle open tests: which side of the start price was reached first, one ATR up or one ATR down?
+        if races.size() > 0
+            for i = races.size() - 1 to 0
+                Race r = races.get(i)
+                bool up = high >= r.up
+                bool dn = low <= r.dn
+                if up or dn
+                    if up != dn
+                        done.set(r.kind, done.get(r.kind) + 1)
+                        if up == (r.dir == 1)
+                            won.set(r.kind, won.get(r.kind) + 1)
+                    races.remove(i)
+        // 2. Zones: first return starts a test, a close through the zone removes it.
+        if zones.size() > 0
+            for i = zones.size() - 1 to 0
+                Zone z = zones.get(i)
+                bool reached = z.dir == 1 ? low <= z.top : high >= z.bot
+                if reached and not z.touched
+                    z.touched := true
+                    f_start(races, z.kind, z.dir, unit)
+                if z.dir == 1 ? close < z.bot : close > z.top
+                    zones.remove(i)
+        // 3. Confirmed swings and RSI divergence.
+        if not na(ph)
+            if ph > hiP and rsi[swingLen] < hiRsi
+                dvg := -1
+            hiP := ph
+            hiB := bar_index - swingLen
+            hiRsi := rsi[swingLen]
+            hiUsed := false
+            hiSwept := false
+        if not na(pl)
+            if pl < loP and rsi[swingLen] > loRsi
+                dvg := 1
+            loP := pl
+            loB := bar_index - swingLen
+            loRsi := rsi[swingLen]
+            loUsed := false
+            loSwept := false
+        if dvg != 0
+            f_start(races, 5, dvg, unit)
+        // 4. Breaks, turns and sweeps of the last swing.
+        int d = not hiUsed and close > hiP ? 1 : not loUsed and close < loP ? -1 : 0
+        if d != 0
+            brkP := d == 1 ? hiP : loP
+            brkB := d == 1 ? hiB : loB
+            brk  := trend == d ? d : d * 2
+            if trend != 0
+                f_start(races, trend == d ? 0 : 1, d, unit)
+            trend := d
+            if d == 1
+                hiUsed := true
+            else
+                loUsed := true
+            // Order block: last opposite candle at or before the extreme that launched the move.
+            int span = math.min(bar_index - brkB, 100)
+            int ext = 0
+            for i = 1 to math.max(span, 1)
+                if d == 1 ? low[i] < low[ext] : high[i] > high[ext]
+                    ext := i
+            int ob = -1
+            for i = ext to ext + 10
+                if ob < 0 and (d == 1 ? close[i] < open[i] : close[i] > open[i])
+                    ob := i
+            if ob > 0
+                zones.push(Zone.new(high[ob], low[ob], d, 3, bar_index, bar_index - ob, false))
+        else
+            if not hiUsed and not hiSwept and high > hiP and close < hiP
+                hiSwept := true
+                swp := -1
+            else if not loUsed and not loSwept and low < loP and close > loP
+                loSwept := true
+                swp := 1
+            if swp != 0
+                f_start(races, 2, swp, unit)
+        // 5. Fair value gaps: three candles that leave a hole at least gapMin ATR tall.
+        if low > high[2] and close[1] > high[2] and low - high[2] >= unit * gapMin
+            zones.push(Zone.new(low, high[2], 1, 4, bar_index, bar_index - 1, false))
+        else if high < low[2] and close[1] < low[2] and low[2] - high >= unit * gapMin
+            zones.push(Zone.new(low[2], high, -1, 4, bar_index, bar_index - 1, false))
+        if zones.size() > 60
+            zones.shift()
+    [trend, brk, brkP, brkB, swp, dvg, hiP, loP, zones, won, done]
+
+[trend, brk, brkP, brkB, swp, dvg, swingHi, swingLo, zones, won, done] = f_engine()
+
+// ---------- Drawing ----------
+var array<line>  brLn = array.new<line>()
+var array<label> brLb = array.new<label>()
+var array<label> swLb = array.new<label>()
+if brk != 0 and showBrk
+    bool turn = math.abs(brk) == 2
+    color c = brk > 0 ? C_UP : C_DN
+    brLn.push(line.new(brkB, brkP, bar_index, brkP, color = c, style = turn ? line.style_solid : line.style_dashed))
+    brLb.push(label.new(math.round((brkB + bar_index) / 2), brkP, turn ? "Turn" : "Break", style = brk > 0 ? label.style_label_down : label.style_label_up, color = color.new(c, 100), textcolor = c, size = size.tiny, tooltip = turn ? "Change of character: the first break against the old trend" : "Break of structure: another break in the direction of the trend"))
+    if not full and brLn.size() > 3
+        brLn.shift().delete()
+        brLb.shift().delete()
+if swp != 0 and showSwp
+    swLb.push(label.new(bar_index, swp == 1 ? low : high, full ? "Sweep" : "x", style = swp == 1 ? label.style_label_up : label.style_label_down, color = color.new(C_GOLD, 100), textcolor = C_GOLD, size = size.tiny, tooltip = "Liquidity sweep: price went past the last swing and closed back inside"))
+    if not full and swLb.size() > 2
+        swLb.shift().delete()
+if dvg != 0 and showDiv
+    label.new(bar_index - swingLen, dvg == 1 ? low[swingLen] : high[swingLen], "Div", style = dvg == 1 ? label.style_label_up : label.style_label_down, color = color.new(C_GREY, 100), textcolor = C_GREY, size = size.tiny, tooltip = "RSI divergence, known " + str.tostring(swingLen) + " bars after the swing")
+
+var array<box> bxs = array.new<box>()
+f_zones(int kind, string name) =>
+    int n = 0
+    if zones.size() > 0
+        for i = zones.size() - 1 to 0
+            Zone z = zones.get(i)
+            if z.kind == kind and n < perKind
+                n += 1
+                color c = z.dir == 1 ? C_UP : C_DN
+                bxs.push(box.new(math.max(z.left, bar_index - 800), z.top, bar_index + 6, z.bot, border_color = color.new(c, 55), bgcolor = color.new(c, z.touched ? 92 : 82), text = name + (z.touched ? ", used" : ""), text_size = size.tiny, text_color = color.new(c, 10), text_halign = text.align_right))
+    n
+// Clean view: only the nearest zone above and the nearest zone below price.
+f_near(int dir) =>
+    int pick = -1
+    float dist = 1e10
+    if zones.size() > 0
+        for i = 0 to zones.size() - 1
+            Zone z = zones.get(i)
+            float d = dir == 1 ? close - z.top : z.bot - close
+            if z.dir == dir and d >= 0 and d < dist and (z.kind == 3 ? showOb : showGap)
+                dist := d
+                pick := i
+    if pick >= 0
+        Zone z = zones.get(pick)
+        color c = dir == 1 ? C_UP : C_DN
+        bxs.push(box.new(math.max(z.left, bar_index - 60), z.top, bar_index + 6, z.bot, border_color = color.new(c, 100), bgcolor = color.new(c, 80), text = z.kind == 3 ? "Order block" : "Gap", text_size = size.tiny, text_color = color.new(c, 0), text_halign = text.align_right))
+    pick
+if barstate.islast
+    for b in bxs
+        b.delete()
+    bxs.clear()
+    if not full
+        f_near(1)
+        f_near(-1)
+    if showOb and full
+        f_zones(3, "Order block")
+    if showGap and full
+        f_zones(4, "Gap")
+
+[dH, dL] = request.security(syminfo.tickerid, "D", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+[wH, wL] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+[mH, mL] = request.security(syminfo.tickerid, "M", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+var array<line>  pLn = array.new<line>()
+var array<label> pLb = array.new<label>()
+f_prev(float p, string t) =>
+    if not na(p)
+        pLn.push(line.new(bar_index - 60, p, bar_index + 6, p, color = color.new(C_GOLD, 40), style = line.style_dotted))
+        pLb.push(label.new(bar_index + 6, p, t, style = label.style_label_lower_right, color = color.new(C_GOLD, 100), textcolor = C_GOLD, size = size.tiny))
+    pLn.size()
+if barstate.islast and showPrev
+    for x in pLn
+        x.delete()
+    for x in pLb
+        x.delete()
+    pLn.clear()
+    pLb.clear()
+    if timeframe.isintraday
+        f_prev(dH, "Yesterday high")
+        f_prev(dL, "Yesterday low")
+    if timeframe.in_seconds() < timeframe.in_seconds("W") and (full or not timeframe.isintraday)
+        f_prev(wH, "Last week high")
+        f_prev(wL, "Last week low")
+    if timeframe.in_seconds() < timeframe.in_seconds("M") and full
+        f_prev(mH, "Last month high")
+        f_prev(mL, "Last month low")
+
+// ---------- Panel ----------
+var table tb = table.new(position.top_right, 4, 10, bgcolor = color.new(C_NAVY, 8))
+f_cell(int c, int r, string s, color col) =>
+    tb.cell(c, r, s, text_color = col, text_halign = c == 0 ? text.align_left : text.align_right, text_size = size.small)
+// The verdict needs a gap from 50% of 2.5 standard errors, because six patterns are tested at once.
+f_score(int r, string name, int k) =>
+    int n = done.get(k)
+    int w = won.get(k)
+    float z = n > 0 ? (w - n / 2.0) / (math.sqrt(n) / 2) : 0
+    f_cell(0, r, name, C_TXT)
+    f_cell(1, r, n > 0 ? str.tostring(100.0 * w / n, "#") + "%" : "-", C_TXT)
+    f_cell(2, r, str.tostring(n), C_GREY)
+    f_cell(3, r, n < 30 ? "Too few" : z >= 2.5 ? "Beats chance" : z <= -2.5 ? "Worse than chance" : "Same as chance", n < 30 ? C_GOLD : z >= 2.5 ? P_UP : z <= -2.5 ? P_DN : C_GREY)
+
+f_beats(int k) =>
+    int n = done.get(k)
+    n >= 30 and (won.get(k) - n / 2.0) / (math.sqrt(n) / 2) >= 2.5
+if barstate.islast and showTbl and not full
+    string good = (f_beats(0) ? "breaks " : "") + (f_beats(1) ? "turns " : "") + (f_beats(2) ? "sweeps " : "") + (f_beats(3) ? "order blocks " : "") + (f_beats(4) ? "gaps " : "") + (f_beats(5) ? "divergence" : "")
+    f_cell(0, 0, "ChartLegends Structure", C_TXT)
+    f_cell(1, 0, trend == 1 ? "UP" : trend == -1 ? "DOWN" : "-", trend == 1 ? P_UP : trend == -1 ? P_DN : C_GREY)
+    f_cell(0, 1, "Beats a coin flip here", C_TXT)
+    f_cell(1, 1, good == "" ? "None of 6" : good, good == "" ? C_GOLD : P_UP)
+if barstate.islast and showTbl and full
+    float rng = swingHi - swingLo
+    float place = rng > 0 ? 100 * (close - swingLo) / rng : na
+    f_cell(0, 0, "ChartLegends Structure", C_GOLD)
+    f_cell(1, 0, trend == 1 ? "UP" : trend == -1 ? "DOWN" : "-", trend == 1 ? P_UP : trend == -1 ? P_DN : C_GREY)
+    f_cell(2, 0, "", C_GREY)
+    f_cell(3, 0, na(place) ? "-" : place > 100 ? "Above last swing range" : place < 0 ? "Below last swing range" : place > 55 ? "Upper half (premium)" : place < 45 ? "Lower half (discount)" : "Middle of range", C_TXT)
+    f_cell(0, 1, "Pattern", C_GREY)
+    f_cell(1, 1, "Right", C_GREY)
+    f_cell(2, 1, "Tests", C_GREY)
+    f_cell(3, 1, "Verdict here", C_GREY)
+    f_score(2, "Break with the trend", 0)
+    f_score(3, "Trend turn", 1)
+    f_score(4, "Liquidity sweep", 2)
+    f_score(5, "Order block, first return", 3)
+    f_score(6, "Gap, first return", 4)
+    f_score(7, "RSI divergence", 5)
+    f_cell(0, 8, "Coin flip", C_GREY)
+    f_cell(1, 8, "50%", C_GREY)
+    f_cell(2, 8, "", C_GREY)
+    f_cell(3, 8, "Before costs", C_GREY)
+
+plot(trend, "Structure trend", display = display.data_window)
+alertcondition(brk == 1, "Break up", "Break of structure up on {{ticker}} at {{close}}")
+alertcondition(brk == -1, "Break down", "Break of structure down on {{ticker}} at {{close}}")
+alertcondition(brk == 2, "Turn up", "Trend turn up on {{ticker}} at {{close}}")
+alertcondition(brk == -2, "Turn down", "Trend turn down on {{ticker}} at {{close}}")
+alertcondition(swp != 0, "Liquidity sweep", "Liquidity sweep on {{ticker}} at {{close}}")
