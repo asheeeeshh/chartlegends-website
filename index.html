@@ -231,7 +231,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
         <a class="btn gold" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get The Legends' Playbook, $29</a>
         <a class="btn ghost" data-gumroad-overlay-checkout="true" href="https://chartlegends.gumroad.com/l/patterns">Free 10-pattern guide</a>
       </div>
-      <p class="offer rv d3" data-promo>New-year offer: code <b>CHALLENGE27</b> takes 20% off the Playbook until Jan 10, 2027. Buy before Jan 5 and the audiobook is yours free.</p>
+      <p class="offer rv d3" data-promo>New-year offer: code <b>CHALLENGE27</b> takes 20% off the Playbook until Jan 10, 2027. <span data-early>Buy before Jan 5 and the audiobook and Chart Workbook are yours free.</span></p>
     </div>
     <div class="cover-wrap rv d2"><img class="cover" id="cover" src="img/playbook-cover.jpg" width="800" height="1280" alt="Cover of The Legends' Playbook: Swing Trading and Long-Term Investing for Beginners, by the ChartLegends Team"></div>
   </div>
@@ -280,7 +280,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
           <ul>
             <li>PDF and EPUB, 223 pages, read on any device</li>
             <li>Free reader bonuses: cheat sheet, trading journal, position-size calculator, pre-trade checklist and the 30-day paper-trading challenge</li>
-            <li>Audiobook added free for everyone who buys before Jan 5, 2027</li>
+            <li data-early>Audiobook and Chart Workbook added free for everyone who buys before Jan 5, 2027</li>
           </ul>
           <div class="price">$29 <span class="small" data-promo style="font-family:Inter,sans-serif;font-weight:500">$23.20 with CHALLENGE27 until Jan 10</span></div>
           <div class="row"><a class="btn gold" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Buy the ebook</a><a class="btn ghost" href="#inside">Look inside</a></div>
@@ -305,9 +305,9 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 
       <article class="card rv d1">
         <span class="pill s">Arrives Jan 5, 2027</span>
-        <h3>The Legends' Playbook audiobook</h3>
-        <p>The whole book rewritten for listening, with a companion PDF of all 75 charts. Ebook and audiobook together will be $39. Buy the ebook before Jan 5 and you get the audio free.</p>
-        <a class="btn ghost" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Buy now, get audio free</a>
+        <h3>Audiobook and Chart Workbook</h3>
+        <p>The whole book rewritten for listening, with a companion PDF of all 75 charts. Plus the Chart Workbook: 10 lessons that put the book on your own charts, using our free indicators. Ebook, audiobook and workbook together will be $39. <span data-early>Buy the $29 ebook before Jan 5 and you get both free.</span></p>
+        <a class="btn ghost" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook"><span data-early>Buy now, get both free</span><span data-late hidden>Get the ebook</span></a>
       </article>
 
       <article class="card rv d2">
@@ -456,6 +456,12 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
     a.href = promoOn ? 'https://chartlegends.gumroad.com/l/playbook?code=CHALLENGE27' : 'https://chartlegends.gumroad.com/l/playbook';
   });
   if (!promoOn) $$('[data-promo]').forEach(e => e.remove());
+  // Free audiobook and workbook offer runs until the end of Jan 4, 2027 (US Eastern)
+  const early = new Date() < new Date('2027-01-05T05:00:00Z');
+  if (!early) {
+    $$('[data-early]').forEach(e => e.remove());
+    $$('[data-late]').forEach(e => { e.hidden = false; });
+  }
   $('#yr').textContent = Math.max(2026, new Date().getFullYear());
 
   // content
@@ -511,9 +517,9 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
   const qa = [
     ['Is this financial advice?','No. Our books and videos are education. They teach how well-known traders and investors described their own methods, and how to practise on paper before risking money. They don\'t tell you what to buy.'],
     ['I\'ve never placed a trade. Is this for me?','Yes. The Playbook starts from zero: what a stock is, how to place an order, and how to size a trade so one mistake can\'t do serious damage. It ends with a 30-day paper-trading challenge, so you practise before you use real money.'],
-    ['What do I get when I buy on Gumroad?','The PDF and EPUB editions, instant download, no DRM, plus the free reader bonuses. Buyers before Jan 5, 2027 also get the audiobook when it arrives.'],
-    ['What is the difference between the Kindle and the direct edition?','The Kindle edition ($9.99) is the ebook only, read in the Kindle app. The direct edition ($29) adds the print-quality PDF with large charts, the EPUB, the bonus tools and the audiobook offer.'],
-    ['Will prices change?','The Playbook is $29. The ebook and audiobook together will be $39 from Jan 5, 2027. The two-book bundle launches at $59 on Feb 2, 2027 and moves to $79 a week later.'],
+    ['What do I get when I buy on Gumroad?','The PDF and EPUB editions, instant download, no DRM, plus the free reader bonuses.' + (early ? ' Buyers before Jan 5, 2027 also get the audiobook and the Chart Workbook when they arrive on Jan 5.' : '')],
+    ['What is the difference between the Kindle and the direct edition?','The Kindle edition ($9.99) is the ebook only, read in the Kindle app. The direct edition ($29) adds the print-quality PDF with large charts, the EPUB and the bonus tools' + (early ? ', plus the free audiobook and Chart Workbook if you buy before Jan 5, 2027.' : '.')],
+    ['Will prices change?','The Playbook is $29. The ebook, audiobook and Chart Workbook together will be $39 from Jan 5, 2027. The two-book bundle launches at $59 on Feb 2, 2027 and moves to $79 a week later.'],
     ['How do I get in touch?','Email hello@thechartlegends.com. A real person reads every message.']
   ];
   $('#qa').innerHTML = qa.map((q, i) => `<details class="rv"${i === 0 ? ' open' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
