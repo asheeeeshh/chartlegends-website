@@ -62,10 +62,14 @@ header.solid{background:rgba(5,8,15,.82);backdrop-filter:blur(12px);border-color
 nav{display:flex;align-items:center;gap:20px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lora,Georgia,serif;font-weight:700;font-size:21px}
 .brand img{width:34px;height:34px;border-radius:50%}
-.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
-.links a{text-decoration:none;color:#b8c4d6}
+header .wrap{max-width:1400px;padding-inline:clamp(16px,3vw,48px)}
+.brand{flex:none}
+.links{display:flex;gap:clamp(14px,1.7vw,28px);margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:#b8c4d6;white-space:nowrap}
 .links a:hover{color:var(--paper)}
-nav .btn{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
+nav .btn{flex:none;min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:1180px){.links{font-size:14px;gap:14px}nav{gap:16px}.brand{font-size:19px}}
+@media(max-width:1000px){.links{gap:11px}nav{gap:12px}nav .btn{padding:8px 14px}.brand{font-size:18px}}
 @media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
 @media(max-width:420px){.brand{font-size:18px}nav .btn{padding:8px 14px;font-size:14px}}
 #bar{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--gold);z-index:30}
