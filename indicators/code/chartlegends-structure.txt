@@ -1,4 +1,6 @@
 //@version=6
+// © 2026 ChartLegends, https://thechartlegends.com
+// Free for personal use. Please don't republish or sell this script.
 // ChartLegends Structure: market structure, order blocks, fair value gaps, liquidity sweeps and RSI divergence,
 // each one scored on this chart against a coin flip.
 // The test is the same for all of them: after the pattern appears on a closed bar, does price travel one ATR in the

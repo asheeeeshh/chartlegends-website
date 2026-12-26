@@ -1,4 +1,6 @@
 //@version=6
+// © 2026 ChartLegends, https://thechartlegends.com
+// Free for personal use. Please don't republish or sell this script.
 // ChartLegends Stages: which of the four stages a stock is in (30-week average, after Stan Weinstein's
 // published method) and how many of eight uptrend tests it passes (after Mark Minervini's published template).
 // Test 8 here compares the stock with a benchmark. It is not a percentile rating.
