@@ -1,0 +1,423 @@
+{
+ "start": 10000,
+ "benchmark": "SPY",
+ "lastDay": "2027-12-31",
+ "flips": [
+  {
+   "flip": 1,
+   "date": "2027-01-04",
+   "heads": "AMD",
+   "headsTicker": "AMD",
+   "tails": "Nvidia",
+   "tailsTicker": "NVDA"
+  },
+  {
+   "flip": 2,
+   "date": "2027-01-11",
+   "heads": "Coke",
+   "headsTicker": "KO",
+   "tails": "Pepsi",
+   "tailsTicker": "PEP"
+  },
+  {
+   "flip": 3,
+   "date": "2027-01-19",
+   "heads": "Ford",
+   "headsTicker": "F",
+   "tails": "Tesla",
+   "tailsTicker": "TSLA"
+  },
+  {
+   "flip": 4,
+   "date": "2027-01-25",
+   "heads": "Apple",
+   "headsTicker": "AAPL",
+   "tails": "Microsoft",
+   "tailsTicker": "MSFT"
+  },
+  {
+   "flip": 5,
+   "date": "2027-02-01",
+   "heads": "McDonald's",
+   "headsTicker": "MCD",
+   "tails": "Starbucks",
+   "tailsTicker": "SBUX"
+  },
+  {
+   "flip": 6,
+   "date": "2027-02-08",
+   "heads": "Disney",
+   "headsTicker": "DIS",
+   "tails": "Netflix",
+   "tailsTicker": "NFLX"
+  },
+  {
+   "flip": 7,
+   "date": "2027-02-16",
+   "heads": "Lululemon",
+   "headsTicker": "LULU",
+   "tails": "Nike",
+   "tailsTicker": "NKE"
+  },
+  {
+   "flip": 8,
+   "date": "2027-02-22",
+   "heads": "Mastercard",
+   "headsTicker": "MA",
+   "tails": "Visa",
+   "tailsTicker": "V"
+  },
+  {
+   "flip": 9,
+   "date": "2027-03-01",
+   "heads": "Target",
+   "headsTicker": "TGT",
+   "tails": "Walmart",
+   "tailsTicker": "WMT"
+  },
+  {
+   "flip": 10,
+   "date": "2027-03-08",
+   "heads": "Amazon",
+   "headsTicker": "AMZN",
+   "tails": "Google",
+   "tailsTicker": "GOOGL"
+  },
+  {
+   "flip": 11,
+   "date": "2027-03-15",
+   "heads": "Lyft",
+   "headsTicker": "LYFT",
+   "tails": "Uber",
+   "tailsTicker": "UBER"
+  },
+  {
+   "flip": 12,
+   "date": "2027-03-22",
+   "heads": "Home Depot",
+   "headsTicker": "HD",
+   "tails": "Lowe's",
+   "tailsTicker": "LOW"
+  },
+  {
+   "flip": 13,
+   "date": "2027-03-29",
+   "heads": "Boeing",
+   "headsTicker": "BA",
+   "tails": "Lockheed Martin",
+   "tailsTicker": "LMT"
+  },
+  {
+   "flip": 14,
+   "date": "2027-04-05",
+   "heads": "Goldman Sachs",
+   "headsTicker": "GS",
+   "tails": "JPMorgan",
+   "tailsTicker": "JPM"
+  },
+  {
+   "flip": 15,
+   "date": "2027-04-12",
+   "heads": "Chevron",
+   "headsTicker": "CVX",
+   "tails": "Exxon",
+   "tailsTicker": "XOM"
+  },
+  {
+   "flip": 16,
+   "date": "2027-04-19",
+   "heads": "Moderna",
+   "headsTicker": "MRNA",
+   "tails": "Pfizer",
+   "tailsTicker": "PFE"
+  },
+  {
+   "flip": 17,
+   "date": "2027-04-26",
+   "heads": "Delta",
+   "headsTicker": "DAL",
+   "tails": "United",
+   "tailsTicker": "UAL"
+  },
+  {
+   "flip": 18,
+   "date": "2027-05-03",
+   "heads": "Airbnb",
+   "headsTicker": "ABNB",
+   "tails": "Booking",
+   "tailsTicker": "BKNG"
+  },
+  {
+   "flip": 19,
+   "date": "2027-05-10",
+   "heads": "Costco",
+   "headsTicker": "COST",
+   "tails": "Kroger",
+   "tailsTicker": "KR"
+  },
+  {
+   "flip": 20,
+   "date": "2027-05-17",
+   "heads": "Meta",
+   "headsTicker": "META",
+   "tails": "Reddit",
+   "tailsTicker": "RDDT"
+  },
+  {
+   "flip": 21,
+   "date": "2027-05-24",
+   "heads": "Block",
+   "headsTicker": "XYZ",
+   "tails": "PayPal",
+   "tailsTicker": "PYPL"
+  },
+  {
+   "flip": 22,
+   "date": "2027-06-01",
+   "heads": "Coinbase",
+   "headsTicker": "COIN",
+   "tails": "Robinhood",
+   "tailsTicker": "HOOD"
+  },
+  {
+   "flip": 23,
+   "date": "2027-06-07",
+   "heads": "FedEx",
+   "headsTicker": "FDX",
+   "tails": "UPS",
+   "tailsTicker": "UPS"
+  },
+  {
+   "flip": 24,
+   "date": "2027-06-14",
+   "heads": "Eli Lilly",
+   "headsTicker": "LLY",
+   "tails": "Novo Nordisk",
+   "tailsTicker": "NVO"
+  },
+  {
+   "flip": 25,
+   "date": "2027-06-21",
+   "heads": "AT&T",
+   "headsTicker": "T",
+   "tails": "Verizon",
+   "tailsTicker": "VZ"
+  },
+  {
+   "flip": 26,
+   "date": "2027-06-28",
+   "heads": "Chipotle",
+   "headsTicker": "CMG",
+   "tails": "Domino's",
+   "tailsTicker": "DPZ"
+  },
+  {
+   "flip": 27,
+   "date": "2027-07-06",
+   "heads": "AMD",
+   "headsTicker": "AMD",
+   "tails": "Nvidia",
+   "tailsTicker": "NVDA"
+  },
+  {
+   "flip": 28,
+   "date": "2027-07-12",
+   "heads": "Coke",
+   "headsTicker": "KO",
+   "tails": "Pepsi",
+   "tailsTicker": "PEP"
+  },
+  {
+   "flip": 29,
+   "date": "2027-07-19",
+   "heads": "Ford",
+   "headsTicker": "F",
+   "tails": "Tesla",
+   "tailsTicker": "TSLA"
+  },
+  {
+   "flip": 30,
+   "date": "2027-07-26",
+   "heads": "Apple",
+   "headsTicker": "AAPL",
+   "tails": "Microsoft",
+   "tailsTicker": "MSFT"
+  },
+  {
+   "flip": 31,
+   "date": "2027-08-02",
+   "heads": "McDonald's",
+   "headsTicker": "MCD",
+   "tails": "Starbucks",
+   "tailsTicker": "SBUX"
+  },
+  {
+   "flip": 32,
+   "date": "2027-08-09",
+   "heads": "Disney",
+   "headsTicker": "DIS",
+   "tails": "Netflix",
+   "tailsTicker": "NFLX"
+  },
+  {
+   "flip": 33,
+   "date": "2027-08-16",
+   "heads": "Lululemon",
+   "headsTicker": "LULU",
+   "tails": "Nike",
+   "tailsTicker": "NKE"
+  },
+  {
+   "flip": 34,
+   "date": "2027-08-23",
+   "heads": "Mastercard",
+   "headsTicker": "MA",
+   "tails": "Visa",
+   "tailsTicker": "V"
+  },
+  {
+   "flip": 35,
+   "date": "2027-08-30",
+   "heads": "Target",
+   "headsTicker": "TGT",
+   "tails": "Walmart",
+   "tailsTicker": "WMT"
+  },
+  {
+   "flip": 36,
+   "date": "2027-09-07",
+   "heads": "Amazon",
+   "headsTicker": "AMZN",
+   "tails": "Google",
+   "tailsTicker": "GOOGL"
+  },
+  {
+   "flip": 37,
+   "date": "2027-09-13",
+   "heads": "Lyft",
+   "headsTicker": "LYFT",
+   "tails": "Uber",
+   "tailsTicker": "UBER"
+  },
+  {
+   "flip": 38,
+   "date": "2027-09-20",
+   "heads": "Home Depot",
+   "headsTicker": "HD",
+   "tails": "Lowe's",
+   "tailsTicker": "LOW"
+  },
+  {
+   "flip": 39,
+   "date": "2027-09-27",
+   "heads": "Boeing",
+   "headsTicker": "BA",
+   "tails": "Lockheed Martin",
+   "tailsTicker": "LMT"
+  },
+  {
+   "flip": 40,
+   "date": "2027-10-04",
+   "heads": "Goldman Sachs",
+   "headsTicker": "GS",
+   "tails": "JPMorgan",
+   "tailsTicker": "JPM"
+  },
+  {
+   "flip": 41,
+   "date": "2027-10-11",
+   "heads": "Chevron",
+   "headsTicker": "CVX",
+   "tails": "Exxon",
+   "tailsTicker": "XOM"
+  },
+  {
+   "flip": 42,
+   "date": "2027-10-18",
+   "heads": "Moderna",
+   "headsTicker": "MRNA",
+   "tails": "Pfizer",
+   "tailsTicker": "PFE"
+  },
+  {
+   "flip": 43,
+   "date": "2027-10-25",
+   "heads": "Delta",
+   "headsTicker": "DAL",
+   "tails": "United",
+   "tailsTicker": "UAL"
+  },
+  {
+   "flip": 44,
+   "date": "2027-11-01",
+   "heads": "Airbnb",
+   "headsTicker": "ABNB",
+   "tails": "Booking",
+   "tailsTicker": "BKNG"
+  },
+  {
+   "flip": 45,
+   "date": "2027-11-08",
+   "heads": "Costco",
+   "headsTicker": "COST",
+   "tails": "Kroger",
+   "tailsTicker": "KR"
+  },
+  {
+   "flip": 46,
+   "date": "2027-11-15",
+   "heads": "Meta",
+   "headsTicker": "META",
+   "tails": "Reddit",
+   "tailsTicker": "RDDT"
+  },
+  {
+   "flip": 47,
+   "date": "2027-11-22",
+   "heads": "Block",
+   "headsTicker": "XYZ",
+   "tails": "PayPal",
+   "tailsTicker": "PYPL"
+  },
+  {
+   "flip": 48,
+   "date": "2027-11-29",
+   "heads": "Coinbase",
+   "headsTicker": "COIN",
+   "tails": "Robinhood",
+   "tailsTicker": "HOOD"
+  },
+  {
+   "flip": 49,
+   "date": "2027-12-06",
+   "heads": "FedEx",
+   "headsTicker": "FDX",
+   "tails": "UPS",
+   "tailsTicker": "UPS"
+  },
+  {
+   "flip": 50,
+   "date": "2027-12-13",
+   "heads": "Eli Lilly",
+   "headsTicker": "LLY",
+   "tails": "Novo Nordisk",
+   "tailsTicker": "NVO"
+  },
+  {
+   "flip": 51,
+   "date": "2027-12-20",
+   "heads": "AT&T",
+   "headsTicker": "T",
+   "tails": "Verizon",
+   "tailsTicker": "VZ"
+  },
+  {
+   "flip": 52,
+   "date": "2027-12-27",
+   "heads": "Chipotle",
+   "headsTicker": "CMG",
+   "tails": "Domino's",
+   "tailsTicker": "DPZ"
+  }
+ ]
+}
