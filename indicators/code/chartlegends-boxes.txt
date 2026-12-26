@@ -1,4 +1,6 @@
 //@version=6
+// © 2026 ChartLegends, https://thechartlegends.com
+// Free for personal use. Please don't republish or sell this script.
 // ChartLegends Boxes: breakout boxes after Nicolas Darvas's published method, with a stop that only
 // moves up and a position size worked out from your own risk.
 // Not affiliated with or endorsed by the Darvas estate. Education only.

@@ -1,4 +1,6 @@
 //@version=6
+// © 2026 ChartLegends, https://thechartlegends.com
+// Free for personal use. Please don't republish or sell this script.
 // ChartLegends One: trend, support/resistance and intraday signals on one chart.
 // Every signal is decided on a closed bar and is never moved or removed afterwards.
 // Education only. Past results on a chart do not predict future results.
