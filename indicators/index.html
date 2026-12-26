@@ -51,7 +51,7 @@ button{font:inherit;cursor:pointer}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .js [data-in]:not(.on){display:none}
 /* The email form stays laid out while hidden, because Sender sizes it when it loads */
-.js #email:not(.on){position:absolute;left:0;right:0;height:0;overflow:hidden;visibility:hidden}
+.js #email:not(.on){position:absolute;top:0;left:-200vw;width:100%}
 main{position:relative;min-height:70vh}
 main section{overflow-wrap:break-word}
 h1:focus,h2:focus{outline:none}
@@ -344,7 +344,8 @@ kbd{font:600 14px Inter,sans-serif;border:1px solid #33476a;border-radius:6px;pa
     const id = location.hash.slice(1), item = items.includes(id);
     const view = item ? 'item' : ['how', 'help', 'phone', 'email'].includes(id) ? 'how' : id === 'tests' ? 'tests' : 'list';
     $$('[data-in]').forEach(e => e.classList.toggle('on', e.dataset.in.split(' ').some(v => v === view || v === id)));
-    document.getElementById('email').classList.toggle('on', item || view === 'how');
+    const mail = document.getElementById('email');
+    mail.inert = !mail.classList.toggle('on', item || view === 'how');
     const target = document.getElementById(item ? id : view === 'list' ? 'all' : id);
     document.title = target.dataset.title ? target.dataset.title + ' · ChartLegends indicators' : pageTitle;
     if (id === 'phone') target.open = true;
