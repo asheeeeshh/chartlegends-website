@@ -1,0 +1,9 @@
+{
+ "flips": [],
+ "live": null,
+ "official": {
+  "coin": 10000,
+  "wall": 10000,
+  "weeks": 0
+ }
+}
