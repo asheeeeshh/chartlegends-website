@@ -1,1 +1,2 @@
 {const on=new Date()<new Date('2027-01-11T05:00:00Z');document.querySelectorAll('[data-buy]').forEach(a=>{a.href='https://chartlegends.gumroad.com/l/playbook'+(on?'?code=CHALLENGE27':'');a.dataset.gumroadOverlayCheckout='true'});if(!on)document.querySelectorAll('[data-promo]').forEach(e=>e.remove())}
+{if(new Date()>=new Date('2027-01-05T05:00:00Z'))document.querySelectorAll('[data-early]').forEach(e=>e.remove())}
