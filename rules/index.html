@@ -75,7 +75,6 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
         <button class="btn ghost" id="sh" type="button" hidden>Share or save</button>
       </div>
       <p class="small" id="hint">Pick 3 rules to unlock the download.</p>
-      <img id="big" alt="Your wallpaper. Press and hold it to save it." hidden style="width:100%;border-radius:16px;margin-top:12px;-webkit-touch-callout:default">
     </div>
   </div>
 
@@ -115,7 +114,6 @@ const RULES=[
  ['Zoom out before I panic in a sell-off.','How markets recovered',178]
 ];
 const $=s=>document.querySelector(s);
-const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const ul=$('#rules'),cv=$('#cv'),ctx=cv.getContext('2d'),nm=$('#nm'),dl=$('#dl'),sh=$('#sh');
 let picked=[];
 RULES.forEach((r,i)=>{const li=document.createElement('li');li.innerHTML=`<label><input type="checkbox" value="${i}"><span><b>${r[0]}</b><span class="by">${r[1]} · page ${r[2]}</span></span></label>`;ul.appendChild(li)});
@@ -128,9 +126,7 @@ function update(){
   $('#count').textContent=picked.length<3?`Pick 3 rules (${picked.length} of 3)`:'3 of 3 picked. Your wallpaper is ready.';
   const ok=picked.length===3;
   dl.setAttribute('aria-disabled',ok?'false':'true');
-  $('#hint').textContent=ok?(IOS?''+(canFiles?'Tap Save to Photos, then choose Save Image. Or press and hold':'Press and hold')+' the picture below, then tap Save Image (or Save to Photos).':'Your wallpaper is ready.'):'Pick 3 rules to unlock the download.';
-  if(IOS){$('#big').hidden=!ok;cv.hidden=ok}
-  if(IOS)sh.setAttribute('aria-disabled',ok?'false':'true');
+  $('#hint').textContent=ok?'On iPhone, if the download opens as a picture, press and hold it, then Save to Photos.':'Pick 3 rules to unlock the download.';
   $('#read').hidden=!ok;
   $('#pages').innerHTML=picked.map(i=>`<li><a href="/p/${RULES[i][2]}/">Page ${RULES[i][2]}</a>: ${RULES[i][0]}</li>`).join('');
   draw();
@@ -169,12 +165,10 @@ function draw(){
   // footer mark
   if(logo.complete&&logo.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(W/2-190,1740,30,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,W/2-220,1710,60,60);ctx.restore()}
   ctx.fillStyle='#c6d1e0';ctx.font='600 34px Inter, sans-serif';ctx.textAlign='left';ctx.fillText('thechartlegends.com',W/2-145,1752);
-  if(picked.length===3){cv.toBlob(b=>{if(dl.dataset.url)URL.revokeObjectURL(dl.dataset.url);const u=URL.createObjectURL(b);dl.dataset.url=u;dl.href=u;window.__blob=b;if(IOS)$('#big').src=u},'image/png')}
+  if(picked.length===3){cv.toBlob(b=>{if(dl.dataset.url)URL.revokeObjectURL(dl.dataset.url);const u=URL.createObjectURL(b);dl.dataset.url=u;dl.href=u;window.__blob=b},'image/png')}
 }
 dl.addEventListener('click',e=>{if(picked.length!==3)e.preventDefault()});
-let canFiles=false;try{canFiles=!!(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})]}))}catch(e){}
-if(canFiles){sh.hidden=false;sh.addEventListener('click',async()=>{if(picked.length!==3||!window.__blob)return;try{await navigator.share({files:[new File([window.__blob],'my-3-trading-rules-2027.png',{type:'image/png'})],})}catch(e){}})}
-if(IOS){dl.hidden=true;sh.hidden=!canFiles;sh.textContent='Save to Photos';sh.className='btn gold';sh.setAttribute('aria-disabled','true')}
+if(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.addEventListener('click',async()=>{if(picked.length!==3||!window.__blob)return;try{await navigator.share({files:[new File([window.__blob],'my-3-trading-rules-2027.png',{type:'image/png'})],title:'My 3 trading rules for 2027'})}catch(e){}})}
 Promise.all([document.fonts.load('700 58px Lora'),document.fonts.load('600 40px Inter'),document.fonts.load('400 30px Inter')]).then(draw,draw);
 draw();
 setTimeout(()=>{const f=document.querySelector('.sender-form-field');if(f.offsetHeight<40||!f.children.length){f.hidden=true;$('#form-link').hidden=false}},6000);
