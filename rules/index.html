@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 3 trading rules for 2027 · ChartLegends</title>
+<meta name="description" content="Pick 3 trading rules from the legends, add your name and save them as a phone wallpaper. Free, no sign-up.">
+<meta property="og:title" content="My 3 trading rules for 2027">
+<meta property="og:description" content="Pick 3 rules from the legends and save them as a phone wallpaper. Free.">
+<meta property="og:image" content="https://thechartlegends.com/rules/sample.jpg">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/p/page.css">
+<style>
+.maker{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;margin-bottom:8px}
+@media(max-width:760px){.maker{grid-template-columns:1fr}.prev{position:static;max-width:320px;width:100%;margin:8px auto 0}}
+label.f{display:block;font-weight:600;margin:0 0 8px}
+input[type=text],input[type=email]{width:100%;font:inherit;color:var(--paper);background:#0c1628;border:1px solid #33476a;border-radius:12px;padding:12px 14px}
+input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rules{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.rules label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0a1324;cursor:pointer}
+.rules input{margin-top:5px;width:18px;height:18px;accent-color:var(--gold);flex:none}
+.rules b{display:block;font-weight:600;line-height:1.35}
+.rules span.by{font-size:13px;color:var(--mute)}
+.rules label.on{border-color:var(--gold);background:rgba(212,167,44,.08)}
+.rules label.off{opacity:.45}
+.count{font-size:14px;color:var(--gold2);margin:14px 0 0;font-weight:600}
+.prev{position:sticky;top:16px}
+.prev canvas{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.6);border:1px solid var(--line)}
+.prev .row{margin-top:14px}
+.prev .row{flex-direction:column}.prev .btn{width:100%}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.links{margin:8px 0 0;padding-left:20px}
+.links li{margin:6px 0}
+.mail{margin:32px 0 0;padding:22px;border:1px solid var(--line);border-radius:16px;background:#0a1324}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34">ChartLegends</a><a class="btn gold" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a></nav></div></header>
+<main class="wrap">
+  <p class="kick">Free · no sign-up</p>
+  <h1>My 3 trading rules for 2027</h1>
+  <p>Pick the three rules you want to keep this year. Each one comes from The Legends' Playbook. Add your name, then save it as your phone wallpaper so you see it every time you open your phone.</p>
+
+  <div class="maker">
+    <div>
+      <label class="f" for="nm">Your first name</label>
+      <input type="text" id="nm" maxlength="16" autocomplete="given-name" placeholder="e.g. Sam">
+      <p class="count" id="count" aria-live="polite">Pick 3 rules (0 of 3)</p>
+      <ul class="rules" id="rules"></ul>
+    </div>
+    <div class="prev">
+      <canvas id="cv" width="1080" height="1920" aria-label="Preview of your wallpaper"></canvas>
+      <div class="row">
+        <a class="btn gold" id="dl" href="#" download="my-3-trading-rules-2027.png" aria-disabled="true">Download wallpaper</a>
+        <button class="btn ghost" id="sh" type="button" hidden>Share or save</button>
+      </div>
+      <p class="small" id="hint">Pick 3 rules to unlock the download.</p>
+    </div>
+  </div>
+
+  <section class="cta" id="read" hidden>
+    <h2>Read the page behind each rule, free</h2>
+    <ul class="links" id="pages"></ul>
+    <p style="margin-top:18px">The Legends' Playbook has all 223 pages: 30 chart patterns, the methods of 11 legends and a 30-day paper-trading plan.</p>
+    <div class="row">
+      <a class="btn gold" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the full Playbook</a>
+      <a class="btn ghost" href="https://chartlegends.gumroad.com/l/patterns">Get the free 10-pattern guide</a>
+    </div>
+    <p class="small" data-promo>Code CHALLENGE27 takes 20% off until Jan 10, 2027.</p>
+    <p class="small" data-early>Buy before Jan 5 and the audiobook and Chart Workbook are yours free.</p>
+  </section>
+
+  <section class="mail" id="mail" hidden>
+    <h2>Want a nudge on Jan 19?</h2>
+    <p>Leave your email and we'll send you one check-in email on January 19: "Still keeping your 3 rules?" That's all it signs you up for. You don't need it to download.</p>
+    <div id="mailform"></div>
+  </section>
+</main>
+<footer><div class="wrap"><p><a href="/">thechartlegends.com</a> · Educational content only. Not financial advice. These rules manage risk; none of them promises a profit.</p></div></footer>
+<script>
+const RULES=[
+ ['Risk no more than 1% of my account on a trade.','The 1% rule',24],
+ ['Cut every loss at 7–8%. No exceptions.','William O’Neil',138],
+ ['Know my stop before I buy.','Nicolas Darvas',130],
+ ['Judge my method over many trades, not one.','Expectancy',61],
+ ['Buy only in Stage 2. Never in Stage 4.','Stan Weinstein',142],
+ ['Buy at the pivot, not before it.','William O’Neil',75],
+ ['Only buy when the moving averages stack up.','Minervini and Weinstein',53],
+ ['Trade with the trend, not against it.','Trendlines',43],
+ ['Stay inside my circle of competence.','Warren Buffett',169],
+ ['Practise on paper before I risk real money.','Paper trading',21],
+ ['Read the candles before I act.','The ten candle signals',36],
+ ['Zoom out before I panic in a sell-off.','How markets recovered',178]
+];
+const $=s=>document.querySelector(s);
+const ul=$('#rules'),cv=$('#cv'),ctx=cv.getContext('2d'),nm=$('#nm'),dl=$('#dl'),sh=$('#sh');
+let picked=[];
+RULES.forEach((r,i)=>{const li=document.createElement('li');li.innerHTML=`<label><input type="checkbox" value="${i}"><span><b>${r[0]}</b><span class="by">${r[1]} · page ${r[2]}</span></span></label>`;ul.appendChild(li)});
+ul.addEventListener('change',e=>{const i=+e.target.value;if(e.target.checked){picked.push(i)}else{picked=picked.filter(x=>x!==i)}update()});
+nm.addEventListener('input',()=>draw());
+const logo=new Image();logo.src='/img/logo.png';logo.onload=()=>draw();
+
+function update(){
+  ul.querySelectorAll('label').forEach(l=>{const c=l.querySelector('input');l.classList.toggle('on',c.checked);const full=picked.length>=3&&!c.checked;c.disabled=full;l.classList.toggle('off',full)});
+  $('#count').textContent=picked.length<3?`Pick 3 rules (${picked.length} of 3)`:'3 of 3 picked. Your wallpaper is ready.';
+  const ok=picked.length===3;
+  dl.setAttribute('aria-disabled',ok?'false':'true');
+  $('#hint').textContent=ok?'On iPhone, if the download opens as a picture, press and hold it, then Save to Photos.':'Pick 3 rules to unlock the download.';
+  $('#read').hidden=!ok;
+  $('#pages').innerHTML=picked.map(i=>`<li><a href="/p/${RULES[i][2]}/">Page ${RULES[i][2]}</a>: ${RULES[i][0]}</li>`).join('');
+  if(window.__mailReady)$('#mail').hidden=!ok;
+  draw();
+}
+
+function wrap(t,maxW){const w=t.split(' ');const lines=[];let cur='';for(const x of w){const n=cur?cur+' '+x:x;if(ctx.measureText(n).width>maxW&&cur){lines.push(cur);cur=x}else cur=n}lines.push(cur);return lines}
+
+function draw(){
+  const W=1080,H=1920;
+  const g=ctx.createRadialGradient(W*.5,H*.28,40,W*.5,H*.4,H*.9);g.addColorStop(0,'#14325e');g.addColorStop(.5,'#0B1F3A');g.addColorStop(1,'#05080f');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // faint candles
+  ctx.globalAlpha=.10;let y=1700;for(let i=0;i<22;i++){const x=60+i*46;const up=(i*7)%5!==0;const h=40+((i*37)%70);y+=up?-18:12;ctx.fillStyle=up?'#1FA971':'#E0473E';ctx.fillRect(x,y-h,26,h);ctx.fillRect(x+12,y-h-24,2,h+48)}ctx.globalAlpha=1;
+  // gold frame line
+  ctx.strokeStyle='rgba(212,167,44,.45)';ctx.lineWidth=3;ctx.strokeRect(54,54,W-108,H-108);
+  const name=(nm.value||'').trim().replace(/\s+/g,' ');
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  let top=640;
+  ctx.fillStyle='#f0c75a';ctx.font='600 40px Inter, sans-serif';
+  ctx.fillText((name?name.toUpperCase()+'’S ':'MY ')+'3 RULES FOR 2027',110,top);
+  ctx.fillStyle='#D4A72C';ctx.fillRect(110,top+28,120,6);
+  let yy=top+130;
+  const list=picked.length?picked:[];
+  for(let k=0;k<3;k++){
+    const r=list[k]!=null?RULES[list[k]]:null;
+    ctx.beginPath();ctx.arc(150,yy-22,40,0,Math.PI*2);ctx.fillStyle=r?'#D4A72C':'rgba(212,167,44,.25)';ctx.fill();
+    ctx.fillStyle='#0a0f1a';ctx.font='700 46px Lora, Georgia, serif';ctx.textAlign='center';ctx.fillText(String(k+1),150,yy-6);ctx.textAlign='left';
+    ctx.font='700 58px Lora, Georgia, serif';ctx.fillStyle=r?'#F7F5F0':'rgba(247,245,240,.25)';
+    const lines=wrap(r?r[0]:'Pick a rule',760);
+    lines.forEach((l,j)=>ctx.fillText(l,220,yy+j*72));
+    yy+=(lines.length-1)*72+48;
+    ctx.font='400 30px Inter, sans-serif';ctx.fillStyle='#9aa8bd';
+    if(r)ctx.fillText(r[1]+' · Playbook p. '+r[2],220,yy);
+    yy+=120;
+  }
+  // footer mark
+  if(logo.complete&&logo.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(W/2-190,1740,30,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,W/2-220,1710,60,60);ctx.restore()}
+  ctx.fillStyle='#c6d1e0';ctx.font='600 34px Inter, sans-serif';ctx.textAlign='left';ctx.fillText('thechartlegends.com',W/2-145,1752);
+  if(picked.length===3){cv.toBlob(b=>{if(dl.dataset.url)URL.revokeObjectURL(dl.dataset.url);const u=URL.createObjectURL(b);dl.dataset.url=u;dl.href=u;window.__blob=b},'image/png')}
+}
+dl.addEventListener('click',e=>{if(picked.length!==3)e.preventDefault()});
+if(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.addEventListener('click',async()=>{if(picked.length!==3||!window.__blob)return;try{await navigator.share({files:[new File([window.__blob],'my-3-trading-rules-2027.png',{type:'image/png'})],title:'My 3 trading rules for 2027'})}catch(e){}})}
+Promise.all([document.fonts.load('700 58px Lora'),document.fonts.load('600 40px Inter'),document.fonts.load('400 30px Inter')]).then(draw,draw);
+draw();
+</script>
+<script src="/p/page.js"></script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>
