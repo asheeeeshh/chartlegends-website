@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penny vs. Wall Street · ChartLegends</title>
-<meta name="description" content="A penny gets $10,000 in play money and flips its way through 52 stock rivalries in 2027. Can it beat the S&P 500? See the score, the rules and every flip.">
+<meta name="description" content="Penny vs. Wall Street is on hold.">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://thechartlegends.com/coin/">
 <meta name="theme-color" content="#05080f">
 <link rel="icon" href="../img/favicon.png">
@@ -61,11 +62,6 @@ tr.top td:first-child{color:var(--gold2);font-weight:700}
 @media(max-width:700px){.rules{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding-block:40px;font-size:14px;color:var(--mute)}
 
-.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px}
-.score div{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
-.score span{color:var(--mute)}.score b{display:block;font:700 clamp(30px,5vw,56px)/1.15 Inter,sans-serif;font-variant-numeric:tabular-nums}
-.penny b{color:#ffa466}.wall b{color:#8fb0ff}
-td a{color:var(--gold2)}td.next{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -90,28 +86,10 @@ td a{color:var(--gold2)}td.next{color:var(--mute)}
 <section class="band hero">
   <div class="wrap">
     <h1>Penny vs. <em>Wall Street</em></h1>
-    <p class="lede">Every Monday, a coin flip picks one of two rival stocks and holds it for a week. We're keeping score against the S&amp;P 500 for all of 2027. The money is pretend and the prices are real.</p>
-    <div class="score"><div class="penny"><span>Penny</span><b id="coin">$10,000</b></div><div class="wall"><span>Wall Street</span><b id="wall">$10,000</b></div></div>
-    <p class="meta" id="asof">The first flip is Monday, January 4, 2027.</p>
-  </div>
-</section>
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <h2>The rules</h2>
-    <ul class="rules">
-      <li><b>We can't pick the flip</b>It comes from the first public random number the US standards agency (NIST) publishes at or after 9:00 AM New York time on flip day. If its last digit (0 to 9, then a to f) is even, it's heads. If it's odd, it's tails. Every number is linked below.</li>
-      <li><b>If NIST is down</b>If it publishes nothing from 9:00 to 9:29, we use the 9:30 AM number from drand, another public random source, read the same way.</li>
-      <li><b>One week each</b>Penny buys at the opening price on flip day and sells at the opening price on the next flip day. The last flip ends at the close on December 31.</li>
-      <li><b>Wall Street</b>SPY, a fund that tracks the S&amp;P 500, held all year. Dividends count for both sides. Fees and taxes count for neither.</li>
-      <li><b>All 52 matchups are set</b>They were listed before the first flip. Heads is always the name that comes first in the alphabet. If a stock can't be priced, Penny holds SPY that week.</li>
-      <li><b>A game, not advice</b>We replayed these matchups on 2022 to 2026 prices with thousands of random coins. The coin beat the S&amp;P 500 in about 1 of 4 replays. Don't trade this way.</li>
-    </ul>
-  </div>
-</section>
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <h2>Every flip</h2>
-    <div class="board"><div class="scroll"><table><thead><tr><th>#</th><th>Date</th><th>Heads</th><th>Tails</th><th>Flip</th><th>Stock's week</th><th>Penny</th><th>Wall Street</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    <p class="lede">This series is on hold and has no start date. No coin has been flipped and no score has been kept.</p>
+    <div class="row">
+      <a class="btn gold" href="/">Go to ChartLegends</a>
+    </div>
   </div>
 </section>
 </main>
@@ -123,24 +101,6 @@ td a{color:var(--gold2)}td.next{color:var(--mute)}
   </div>
 </footer>
 
-<script type="module">
-const load = async f => (await fetch(f, { cache: 'no-cache' })).json();
-const [plan, log] = await Promise.all([load('schedule.json'), load('log.json')]);
-const usd = v => '$' + Math.round(v).toLocaleString('en-US');
-const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-const now = log.live || log.official;
-document.getElementById('coin').textContent = usd(now.coin);
-document.getElementById('wall').textContent = usd(now.wall);
-if (log.flips.length) document.getElementById('asof').textContent = `${log.live ? `Prices as of the ${day(log.live.asOf)} close. ` : ''}Flips so far: ${log.flips.length} of ${plan.flips.length}.`;
-const cell = (tr, value, cls) => { const td = tr.insertCell(); if (value instanceof Node) td.append(value); else td.textContent = value; if (cls) td.className = cls; };
-for (const [i, s] of plan.flips.entries()) {
-  const r = log.flips[i], d = r?.done, tr = document.getElementById('rows').insertRow();
-  cell(tr, s.flip, 'n'); cell(tr, day(s.date)); cell(tr, s.heads); cell(tr, s.tails);
-  if (r) { const a = document.createElement('a'); a.href = r.result.link; a.textContent = `${r.result.side === 'heads' ? 'Heads' : 'Tails'}: ${r.pick}`; cell(tr, a); } else cell(tr, 'Not yet', 'next');
-  const pct = d && (d.stock.growth - 1) * 100;
-  cell(tr, d ? `${pct >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%${d.note ? ' (held SPY)' : ''}` : '', 'n'); cell(tr, d ? usd(d.coin) : '', 'n'); cell(tr, d ? usd(d.wall) : '', 'n');
-}
-</script>
 <script data-goatcounter="https://chartlegends.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
