@@ -56,6 +56,15 @@ p{margin:0 0 1em}
 .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
 
+.reel{padding:28px 0 8px}
+.reel-card{display:flex;align-items:center;gap:18px;padding:14px 18px 14px 14px;border:1px solid rgba(212,167,44,.45);border-radius:18px;background:linear-gradient(90deg,rgba(212,167,44,.10),rgba(14,26,47,.9));text-decoration:none;max-width:760px;transition:border-color .3s,transform .3s}
+.reel-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.reel-card img{width:84px;height:100px;object-fit:cover;object-position:top;border-radius:8px;flex:none;background:#fff}
+.reel-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.reel-txt b{font-family:Lora,Georgia,serif;font-size:clamp(19px,2.4vw,24px);line-height:1.2;color:var(--paper)}
+.reel-sub{font-size:14px;color:#b3bfd0}
+.reel-go{margin-left:auto;color:var(--gold2);font-weight:600;white-space:nowrap}
+@media(max-width:560px){.reel-go{display:none}}
 /* nav */
 header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:rgba(5,8,15,.82);backdrop-filter:blur(12px);border-color:var(--line)}
@@ -293,6 +302,31 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 </section>
 
 <div class="ticker" aria-label="Patterns in the book"><div id="tick"></div></div>
+
+<!-- "From today's reel" card. To change the page, edit ONLY the next line. -->
+<script>window.REEL_PAGE = 24;</script>
+<section class="reel" id="reel" hidden aria-label="From today's reel">
+  <div class="wrap">
+    <a class="reel-card" id="reel-link" href="/p/24/">
+      <img id="reel-img" src="/p/24/page.jpg" alt="" width="1120" height="1600" loading="lazy">
+      <span class="reel-txt">
+        <span class="pill">From today's reel</span>
+        <b id="reel-title">Page 24</b>
+        <span class="reel-sub" id="reel-sub">Read page 24 of The Legends' Playbook free</span>
+      </span>
+      <span class="reel-go" aria-hidden="true">Read it free →</span>
+    </a>
+  </div>
+</section>
+<script>
+(function(){var n=window.REEL_PAGE;if(!n)return;var u='/p/'+n+'/';
+fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+var m=h.match(/<h1>([^<]+)<\/h1>/);var d=document;
+d.getElementById('reel-link').href=u;d.getElementById('reel-img').src=u+'page.jpg';
+d.getElementById('reel-title').textContent=m?m[1]:'Page '+n;
+d.getElementById('reel-sub').textContent='Read page '+n+' of The Legends\u2019 Playbook free';
+d.getElementById('reel').hidden=false;}).catch(function(){});})();
+</script>
 
 <section class="story" id="story-sec" aria-label="How a legend reads a chart">
   <div class="stick">
