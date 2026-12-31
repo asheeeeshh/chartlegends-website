@@ -235,6 +235,24 @@ footer a{color:#c6d1e0}
 footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
 </style>
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    s[er].on = function(event, callback) {
+      s[er].listeners = s[er].listeners || {};
+      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+    };
+    var a = e.createElement(n),
+        m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('680ce18c5b8942')
+</script>
 </head>
 <body>
 <div id="bar"></div>
@@ -265,7 +283,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
       <p class="lede rv d1">Plain-English books for beginners on swing trading and long-term investing. Every chart pattern drawn out, the published methods of the greatest traders side by side, and a plan you can follow on Monday morning.</p>
       <div class="row rv d2">
         <a class="btn gold" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get The Legends' Playbook, $29</a>
-        <a class="btn ghost" data-gumroad-overlay-checkout="true" href="https://chartlegends.gumroad.com/l/patterns">Free 10-pattern guide</a>
+        <a class="btn ghost" href="#free-guide">Free 10-pattern guide</a>
       </div>
       <p class="offer rv d3" data-promo>New-year offer: code <b>CHALLENGE27</b> takes 20% off the Playbook until Jan 10, 2027. <span data-early>Buy before Jan 5 and the audiobook and Chart Workbook are yours free.</span></p>
     </div>
@@ -329,7 +347,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
         <div class="art"><img src="img/guide.jpg" width="1400" height="788" alt="The 10 Chart Patterns the Legends Watch, free guide" loading="lazy"></div>
         <h3>The 10 Chart Patterns the Legends Watch</h3>
         <p>A 13-page PDF: eight buy setups and two warning signs, each with its entry, stop, target and failure signal.</p>
-        <a class="btn ghost" data-gumroad-overlay-checkout="true" href="https://chartlegends.gumroad.com/l/patterns">Get it free</a>
+        <a class="btn ghost" href="#free-guide">Get it free</a>
       </article>
 
       <article class="card rv">
@@ -377,7 +395,10 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
         <li><b>The legends behind them:</b> O'Neil, Darvas, Livermore, Weinstein and Minervini</li>
         <li><b>Three safety rules:</b> risk 1% per trade, set your stop first, practise on paper</li>
       </ul>
-      <a class="btn gold rv d3" href="https://chartlegends.gumroad.com/l/patterns">Send me the free guide</a>
+      <div class="rv d3" style="max-width:440px">
+      <div style="text-align: left" class="sender-form-field" data-sender-form-id="f42032ce902cef2ciBg"></div>
+      <p id="form-link" hidden><a class="btn gold" href="https://stats.sender.net/forms/dJZPM2/view" target="_blank" rel="noopener">Email me the guide</a></p>
+      </div>
     </div>
     <img class="par rv" data-speed="-0.06" src="img/guide-inside.jpg" width="1600" height="900" alt="Pages from the free guide: rules, cup-with-handle and head-and-shoulders top" loading="lazy">
   </div>
@@ -460,7 +481,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
     <p class="lede rv d1">Start with the free guide, or go all in with the Playbook.</p>
     <div class="row rv d2">
       <a class="btn gold" data-gumroad-overlay-checkout="true" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a>
-      <a class="btn ghost" data-gumroad-overlay-checkout="true" href="https://chartlegends.gumroad.com/l/patterns">Free 10-pattern guide</a>
+      <a class="btn ghost" href="#free-guide">Free 10-pattern guide</a>
     </div>
   </div>
 </section>
@@ -557,7 +578,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
     ['I\'ve never placed a trade. Is this for me?','Yes. The Playbook starts from zero: what a stock is, how to place an order, and how to size a trade so one mistake can\'t do serious damage. It ends with a 30-day paper-trading challenge, so you practise before you use real money.'],
     ['What do I get when I buy on Gumroad?','The PDF and EPUB editions, instant download, no DRM, plus the free reader bonuses.' + (early ? ' Buyers before Jan 5, 2027 also get the audiobook and the Chart Workbook when they arrive on Jan 5.' : '')],
     ['What is the difference between the Kindle and the direct edition?','The Kindle edition ($9.99) is the ebook only, read in the Kindle app. The direct edition ($29) adds the print-quality PDF with large charts, the EPUB and the bonus tools' + (early ? ', plus the free audiobook and Chart Workbook if you buy before Jan 5, 2027.' : '.')],
-    ['Will prices change?','The Playbook is $29. The ebook, audiobook and Chart Workbook together will be $39 from Jan 5, 2027. Book 2 is in the works, and its price and date aren't set yet.'],
+    ['Will prices change?','The Playbook is $29. The ebook, audiobook and Chart Workbook together will be $39 from Jan 5, 2027. Book 2 is in the works, and its price and date aren’t set yet.'],
     ['How do I get in touch?','Email hello@thechartlegends.com. A real person reads every message.']
   ];
   $('#qa').innerHTML = qa.map((q, i) => `<details class="rv"${i === 0 ? ' open' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
@@ -704,5 +725,6 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 <!-- Gumroad overlay checkout: buyers pay in a pop-up on this page -->
 <script src="https://gumroad.com/js/gumroad.js"></script>
 <script data-goatcounter="https://chartlegends.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>setTimeout(()=>{const f=document.querySelector('.sender-form-field');if(f&&(f.offsetHeight<40||!f.children.length)){f.hidden=true;document.getElementById('form-link').hidden=false}},6000)</script>
 </body>
 </html>

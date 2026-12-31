@@ -12,6 +12,24 @@
 <link rel="icon" href="/img/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/p/page.css">
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    s[er].on = function(event, callback) {
+      s[er].listeners = s[er].listeners || {};
+      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+    };
+    var a = e.createElement(n),
+        m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('680ce18c5b8942')
+</script>
 </head>
 <body>
 <header><div class="wrap"><nav><a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34">ChartLegends</a><a class="btn gold" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a></nav></div></header>
@@ -25,7 +43,12 @@
     <p>The Legends' Playbook covers 30 chart patterns, the methods of 11 legends and a 30-day paper-trading plan.</p>
     <div class="row">
       <a class="btn gold" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the full Playbook</a>
-      <a class="btn ghost" href="https://chartlegends.gumroad.com/l/patterns">Get the free 10-pattern guide</a>
+    </div>
+    <div class="guide">
+      <h3>Not ready to buy? Start free.</h3>
+      <p>Get the 10-pattern guide by email: the shapes the legends watched, each with its entry, stop and target.</p>
+      <div style="text-align: left" class="sender-form-field" data-sender-form-id="f42032ce902cef2ciBg"></div>
+      <p id="form-link" hidden><a class="btn gold" href="https://stats.sender.net/forms/dJZPM2/view" target="_blank" rel="noopener">Email me the guide</a></p>
     </div>
     <p class="small" data-promo>Code CHALLENGE27 takes 20% off until Jan 10, 2027.</p>
     <p class="small" data-early>Buy before Jan 5 and the audiobook and Chart Workbook are yours free.</p>
@@ -36,5 +59,6 @@
 <script src="/p/page.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
 <script data-goatcounter="https://chartlegends.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>setTimeout(()=>{const f=document.querySelector('.sender-form-field');if(f&&(f.offsetHeight<40||!f.children.length)){f.hidden=true;document.getElementById('form-link').hidden=false}},6000)</script>
 </body>
 </html>
