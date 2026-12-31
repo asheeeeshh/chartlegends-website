@@ -357,9 +357,9 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 
       <article class="card big book2 rv">
         <div style="display:flex;flex-direction:column;gap:12px">
-          <span class="pill s">Book 2 · launches Feb 2, 2027</span>
+          <span class="pill s">Book 2 · in the works</span>
           <h3 style="font-size:clamp(26px,3vw,36px);margin:0">The Day Trader's Playbook</h3>
-          <p>Day trading for beginners, the careful way: 25 chapters on intraday charts, risk and the new US day-trading rules. It launches as a bundle with Book 1 and both audiobooks: $59 in launch week, then $79.</p>
+          <p>Day trading for beginners, the careful way: 25 chapters on intraday charts, risk and the new US day-trading rules. It's in the works. Leave your email and we'll tell you when it's out.</p>
         </div>
         <a class="btn gold" href="https://challenge.thechartlegends.com/?utm_source=website&utm_medium=book2">Tell me when it's out</a>
       </article>
@@ -557,7 +557,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
     ['I\'ve never placed a trade. Is this for me?','Yes. The Playbook starts from zero: what a stock is, how to place an order, and how to size a trade so one mistake can\'t do serious damage. It ends with a 30-day paper-trading challenge, so you practise before you use real money.'],
     ['What do I get when I buy on Gumroad?','The PDF and EPUB editions, instant download, no DRM, plus the free reader bonuses.' + (early ? ' Buyers before Jan 5, 2027 also get the audiobook and the Chart Workbook when they arrive on Jan 5.' : '')],
     ['What is the difference between the Kindle and the direct edition?','The Kindle edition ($9.99) is the ebook only, read in the Kindle app. The direct edition ($29) adds the print-quality PDF with large charts, the EPUB and the bonus tools' + (early ? ', plus the free audiobook and Chart Workbook if you buy before Jan 5, 2027.' : '.')],
-    ['Will prices change?','The Playbook is $29. The ebook, audiobook and Chart Workbook together will be $39 from Jan 5, 2027. The two-book bundle launches at $59 on Feb 2, 2027 and moves to $79 a week later.'],
+    ['Will prices change?','The Playbook is $29. The ebook, audiobook and Chart Workbook together will be $39 from Jan 5, 2027. Book 2 is in the works, and its price and date aren't set yet.'],
     ['How do I get in touch?','Email hello@thechartlegends.com. A real person reads every message.']
   ];
   $('#qa').innerHTML = qa.map((q, i) => `<details class="rv"${i === 0 ? ' open' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
@@ -703,5 +703,6 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 </script>
 <!-- Gumroad overlay checkout: buyers pay in a pop-up on this page -->
 <script src="https://gumroad.com/js/gumroad.js"></script>
+<script data-goatcounter="https://chartlegends.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
