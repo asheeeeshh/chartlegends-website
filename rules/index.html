@@ -35,6 +35,24 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .links li{margin:6px 0}
 .mail{margin:32px 0 0;padding:22px;border:1px solid var(--line);border-radius:16px;background:#0a1324}
 </style>
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    s[er].on = function(event, callback) {
+      s[er].listeners = s[er].listeners || {};
+      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+    };
+    var a = e.createElement(n),
+        m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('680ce18c5b8942')
+</script>
 </head>
 <body>
 <header><div class="wrap"><nav><a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34">ChartLegends</a><a class="btn gold" data-buy href="https://chartlegends.gumroad.com/l/playbook">Get the Playbook</a></nav></div></header>
@@ -72,10 +90,11 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <p class="small" data-early>Buy before Jan 5 and the audiobook and Chart Workbook are yours free.</p>
   </section>
 
-  <section class="mail" id="mail" hidden>
+  <section class="mail" id="mail">
     <h2>Want a nudge on Jan 19?</h2>
     <p>Leave your email and we'll send you one check-in email on January 19: "Still keeping your 3 rules?" That's all it signs you up for. You don't need it to download.</p>
-    <div id="mailform"></div>
+    <div style="text-align: left" class="sender-form-field" data-sender-form-id="6d637ba888ab7d9bUc5"></div>
+    <p id="form-link" hidden><a class="btn ghost" href="https://stats.sender.net/forms/e76Axj/view" target="_blank" rel="noopener">Remind me on Jan 19</a></p>
   </section>
 </main>
 <footer><div class="wrap"><p><a href="/">thechartlegends.com</a> · Educational content only. Not financial advice. These rules manage risk; none of them promises a profit.</p></div></footer>
@@ -110,7 +129,6 @@ function update(){
   $('#hint').textContent=ok?'On iPhone, if the download opens as a picture, press and hold it, then Save to Photos.':'Pick 3 rules to unlock the download.';
   $('#read').hidden=!ok;
   $('#pages').innerHTML=picked.map(i=>`<li><a href="/p/${RULES[i][2]}/">Page ${RULES[i][2]}</a>: ${RULES[i][0]}</li>`).join('');
-  if(window.__mailReady)$('#mail').hidden=!ok;
   draw();
 }
 
@@ -153,6 +171,7 @@ dl.addEventListener('click',e=>{if(picked.length!==3)e.preventDefault()});
 if(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.addEventListener('click',async()=>{if(picked.length!==3||!window.__blob)return;try{await navigator.share({files:[new File([window.__blob],'my-3-trading-rules-2027.png',{type:'image/png'})],title:'My 3 trading rules for 2027'})}catch(e){}})}
 Promise.all([document.fonts.load('700 58px Lora'),document.fonts.load('600 40px Inter'),document.fonts.load('400 30px Inter')]).then(draw,draw);
 draw();
+setTimeout(()=>{const f=document.querySelector('.sender-form-field');if(f.offsetHeight<40||!f.children.length){f.hidden=true;$('#form-link').hidden=false}},6000);
 </script>
 <script src="/p/page.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
