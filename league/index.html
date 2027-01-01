@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Debate League · ChartLegends</title>
-<meta name="description" content="The ChartLegends Debate League: comment your closing-price guess on each night's ChartLegends Debate. Guesses are scored on the real close, the top 10 are listed here, and #1 wins The Legends' Playbook free.">
+<meta name="description" content="The ChartLegends Debate League: Week 1 closed with no entries.">
 <link rel="canonical" href="https://thechartlegends.com/league/">
 <meta property="og:title" content="ChartLegends Debate League">
 <meta property="og:description" content="Guess the close. Beat the crowd. Win The Legends' Playbook.">
@@ -87,39 +88,12 @@ footer{border-top:1px solid var(--line);padding-block:40px;font-size:14px;color:
 <main>
 <section class="band hero">
   <div class="wrap">
-    <h1>Guess the close. <em>Beat the crowd.</em></h1>
-    <p class="lede">Every night's ChartLegends Debate asks one question: where will this stock close on Dec 31? Comment your price. We score every guess against the real close, list the top 10 here, and the closest guess wins The Legends' Playbook free.</p>
+    <h1>Debate League: <em>Week 1 closed</em></h1>
+    <p class="lede">Week 1 closed: no entries. Thanks for watching.</p>
     <div class="row">
-      <a class="btn gold" href="https://www.youtube.com/@thechartlegends/shorts">Comment your guess</a>
-      <a class="btn ghost" href="#rules">Read the rules</a>
+      <a class="btn gold" href="/">Back to ChartLegends</a>
+      <a class="btn ghost" href="/#free-guide">Get the free 10-pattern guide</a>
     </div>
-    <div class="steps">
-      <div><span>Step 1</span><b>Watch the Debate</b><p>Bull or bear? Each night at 7 PM ET we put both sides of one stock's fight on screen.</p></div>
-      <div><span>Step 2</span><b>Comment your price</b><p>Your Dec 31 closing price for that stock, in the comments on YouTube, TikTok, Instagram or Facebook.</p></div>
-      <div><span>Step 3</span><b>We score it</b><p>Error % = how far your guess is from the real Dec 31 close. Smallest error wins.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="board" style="padding-top:0">
-  <div class="wrap">
-    <h2>Top 10</h2>
-    <div class="board" id="out"></div>
-    <p class="meta" id="meta"></p>
-  </div>
-</section>
-
-<section class="band" id="rules" style="padding-top:0">
-  <div class="wrap">
-    <h2>Rules</h2>
-    <ul class="rules">
-      <li><b>Free to enter</b>No purchase needed. Commenting is the only way in.</li>
-      <li><b>One guess per person per Debate</b>If you comment more than once, your first guess counts.</li>
-      <li><b>Public usernames only</b>We list the username shown on the platform where you commented, and nothing else.</li>
-      <li><b>Scored on the real close</b>Error % is |guess − close| ÷ close, using the official Dec 31 closing price. Ties go to the earlier comment.</li>
-      <li><b>The prize</b>#1 gets The Legends' Playbook (ebook) free. We contact the winner by replying to their comment.</li>
-      <li><b>Education, not advice</b>This is a game about reading charts. Nothing here is financial advice or a prediction we endorse.</li>
-    </ul>
   </div>
 </section>
 </main>
@@ -131,28 +105,6 @@ footer{border-top:1px solid var(--line);padding-block:40px;font-size:14px;color:
   </div>
 </footer>
 
-<script>
-{
-  // Fill in after the Dec 31 close: one row per entrant, best first.
-  // {user, platform, stock, guess, close}
-  const results = [];
-  const week = 'Week 1';
-  const resultsDate = 'Jan 1, 2027';
-
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const out = document.getElementById('out'), meta = document.getElementById('meta');
-  if (!results.length) {
-    out.innerHTML = `<div class="empty"><b>${week} results on ${resultsDate}</b><p>Comment your Dec 31 closing price on any ChartLegends Debate to get on the board.</p></div>`;
-  } else {
-    const rows = results.map(r => ({...r, err: Math.abs(r.guess - r.close) / r.close * 100}))
-      .sort((a, b) => a.err - b.err).slice(0, 10);
-    out.innerHTML = `<div class="scroll"><table><thead><tr><th>Rank</th><th>Username</th><th>Stock</th><th>Guess</th><th>Close</th><th>Error</th></tr></thead><tbody>${
-      rows.map((r, i) => `<tr class="${i === 0 ? 'top' : ''}"><td>${i + 1}</td><td>${esc(r.user)}${r.platform ? ` <span style="color:var(--mute)">(${esc(r.platform)})</span>` : ''}</td><td>${esc(r.stock)}</td><td class="n">$${Number(r.guess).toFixed(2)}</td><td class="n">$${Number(r.close).toFixed(2)}</td><td class="n">${r.err.toFixed(2)}%</td></tr>`).join('')
-    }</tbody></table></div>`;
-    meta.textContent = `${week} · scored on the Dec 31, 2026 close`;
-  }
-}
-</script>
 <script data-goatcounter="https://chartlegends.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
