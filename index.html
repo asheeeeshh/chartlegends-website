@@ -302,8 +302,27 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 
 <div class="ticker" aria-label="Patterns in the book"><div id="tick"></div></div>
 
-<!-- "From today's reel" card. To change the page, edit ONLY the next line. -->
-<script>window.REEL_PAGE = 24;</script>
+<!-- "From today's reel" card. Each entry switches at 6 PM Toronto on its date (23:00 UTC in winter).
+     Before the first date the first page shows; after the last date the last page stays. Add new weeks to the list. -->
+<script>
+window.REEL_SCHEDULE = [
+  ['2027-01-04', 24],
+  ['2027-01-05', 61],
+  ['2027-01-06', 142],
+  ['2027-01-07', 79],
+  ['2027-01-08', 53],
+  ['2027-01-09', 178],
+  ['2027-01-10', 36]
+];
+(function(){var s=window.REEL_SCHEDULE,now=Date.now(),p=s[0][1];
+s.forEach(function(e){var d=e[0].split('-');var t=Date.UTC(+d[0],+d[1]-1,+d[2],18)+torontoOffset(+d[0],+d[1]-1,+d[2])*3600000;if(now>=t)p=e[1]});
+window.REEL_PAGE=p;
+function torontoOffset(y,m,d){ /* hours to add to 18:00 local to get UTC: 5 in winter (EST), 4 in summer (EDT) */
+  var dst1=new Date(Date.UTC(y,2,1));var s2=(14-dst1.getUTCDay())%7+8; /* 2nd Sunday of March */
+  var nov1=new Date(Date.UTC(y,10,1));var s1=(7-nov1.getUTCDay())%7+1; /* 1st Sunday of November */
+  var v=m*100+d;return (v>=200+s2&&v<1000+s1)?4:5}
+})();
+</script>
 <section class="reel" id="reel" hidden aria-label="From today's reel">
   <div class="wrap">
     <a class="reel-card" id="reel-link" href="/p/24/">
